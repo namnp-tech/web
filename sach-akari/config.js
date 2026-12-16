@@ -3,8 +3,8 @@
 // =============================================================
 window.SITE_CONFIG = {
   // Lấy ở Supabase > Project Settings > API. Để trống thì website chạy ở CHẾ ĐỘ THỬ (dữ liệu lưu trong trình duyệt).
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://gfbofynqdvodnprcgehx.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdmYm9meW5xZHZvZG5wcmNnZWh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTIxMDUsImV4cCI6MjExMzAyODEwNX0.IriUSyJWjfhddu59-q3fjHgq0zBsiKFFd6ceCCb6aVI",
 
   // Tài khoản nhận chuyển khoản (dùng để tạo mã VietQR).
   // BANK_ID là mã ngân hàng theo VietQR, ví dụ: VCB, TCB, ACB, MB, BIDV, ICB (VietinBank), VPB, TPB...

@@ -1,0 +1,528 @@
+[
+ {
+  "id": "mo-dau",
+  "sort": 0,
+  "title": "Mở đầu: trang tên sách, mục lục và Lời nói đầu",
+  "pages": 11,
+  "preview_pages": 11,
+  "free": true,
+  "price": 0
+ },
+ {
+  "id": "chuong-01",
+  "sort": 1,
+  "title": "Akari City và mô hình quản trị chung cư nhiều chủ sở hữu",
+  "pages": 7,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 1
+ },
+ {
+  "id": "chuong-02",
+  "sort": 2,
+  "title": "Khung pháp lý về quản lý, sử dụng nhà chung cư áp dụng từ năm 2027",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 2
+ },
+ {
+  "id": "chuong-03",
+  "sort": 3,
+  "title": "Tổ chức và hoạt động của Ban Quản trị nhiệm kỳ I",
+  "pages": 9,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 3
+ },
+ {
+  "id": "chuong-04",
+  "sort": 4,
+  "title": "Quan hệ giữa Ban Quản trị và đơn vị quản lý vận hành",
+  "pages": 8,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 4
+ },
+ {
+  "id": "chuong-05",
+  "sort": 5,
+  "title": "Quản lý kinh phí bảo trì phần sở hữu chung",
+  "pages": 9,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 5
+ },
+ {
+  "id": "chuong-06",
+  "sort": 6,
+  "title": "Quỹ vận hành: thu, chi và kết dư",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 6
+ },
+ {
+  "id": "chuong-07",
+  "sort": 7,
+  "title": "Các vấn đề tồn đọng: hạ tầng, nước, an ninh và bảo hành",
+  "pages": 8,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 7
+ },
+ {
+  "id": "chuong-08",
+  "sort": 8,
+  "title": "Hoạt động cộng đồng và truyền thông với cư dân",
+  "pages": 5,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 8
+ },
+ {
+  "id": "chuong-09",
+  "sort": 9,
+  "title": "Tiếng nói cư dân: diễn đàn trực tuyến và hội nghị",
+  "pages": 10,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 9
+ },
+ {
+  "id": "chuong-10",
+  "sort": 10,
+  "title": "Chuyển giao nhiệm kỳ: từ BQT nhiệm kỳ I sang nhiệm kỳ II",
+  "pages": 7,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 10
+ },
+ {
+  "id": "chuong-11",
+  "sort": 11,
+  "title": "Tự đánh giá, bài học và khuyến nghị cho giai đoạn áp dụng Luật Nhà ở 2026",
+  "pages": 7,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 11
+ },
+ {
+  "id": "chuong-12",
+  "sort": 12,
+  "title": "Soi chiếu lý thuyết: Akari City dưới góc nhìn khoa học quản trị",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 12
+ },
+ {
+  "id": "chuong-13",
+  "sort": 13,
+  "title": "Biên niên tiếng nói cư dân 2021–2026",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 13
+ },
+ {
+  "id": "chuong-14",
+  "sort": 14,
+  "title": "Sổ tay thực hành cho Ban Quản trị",
+  "pages": 12,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 14
+ },
+ {
+  "id": "chuong-15",
+  "sort": 15,
+  "title": "Akari City trong bức tranh chung cư TP. Hồ Chí Minh",
+  "pages": 7,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 15
+ },
+ {
+  "id": "chuong-16",
+  "sort": 16,
+  "title": "Sự kiện “văn phòng khu phố” tại sảnh AK1 (3–5/2024): đọc lại qua hộp thư BQT",
+  "pages": 8,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 16
+ },
+ {
+  "id": "chuong-17",
+  "sort": 17,
+  "title": "Hồ sơ chào thầu đơn vị quản lý vận hành 2023–2026: đọc lại qua hộp thư BQT",
+  "pages": 15,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 17
+ },
+ {
+  "id": "chuong-18",
+  "sort": 18,
+  "title": "Luồng công việc giữa Ban quản lý và Ban quản trị qua hộp thư",
+  "pages": 14,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 18
+ },
+ {
+  "id": "chuong-19",
+  "sort": 19,
+  "title": "Nhóm cư dân giám sát qua thư điện tử và cách BQT phản hồi",
+  "pages": 16,
+  "preview_pages": 4,
+  "free": false,
+  "price": 25000,
+  "no": 19
+ },
+ {
+  "id": "chuong-20",
+  "sort": 20,
+  "title": "Nước sinh hoạt: từ “nước vàng” đến gói lọc chưa triển khai (2024–2026)",
+  "pages": 12,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 20
+ },
+ {
+  "id": "chuong-21",
+  "sort": 21,
+  "title": "Phòng cháy chữa cháy: vụ cháy căn hộ AK2, hợp đồng bảo trì và bảo hiểm cháy nổ",
+  "pages": 16,
+  "preview_pages": 4,
+  "free": false,
+  "price": 25000,
+  "no": 21
+ },
+ {
+  "id": "chuong-22",
+  "sort": 22,
+  "title": "Hồ bơi lún nứt: bảo hành hạ tầng và giới hạn quyền lực của Ban quản trị (2023–2026)",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 22
+ },
+ {
+  "id": "chuong-23",
+  "sort": 23,
+  "title": "Gửi tiền quỹ bảo trì: chào lãi suất, lấy ý kiến và quản trị rủi ro tài chính",
+  "pages": 18,
+  "preview_pages": 4,
+  "free": false,
+  "price": 25000,
+  "no": 23
+ },
+ {
+  "id": "chuong-24",
+  "sort": 24,
+  "title": "Ba kỳ hội nghị nhà chung cư (2024–2026): tỷ lệ tham dự, kiểm phiếu và lịch bị dời",
+  "pages": 12,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 24
+ },
+ {
+  "id": "chuong-25",
+  "sort": 25,
+  "title": "Hạ tầng kỹ thuật ít ai nhìn thấy: báo cáo tuần, nước thải, quan trắc tự động và thang máy",
+  "pages": 8,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 25
+ },
+ {
+  "id": "chuong-26",
+  "sort": 26,
+  "title": "Khai thác thương mại và sự kiện cộng đồng: nguồn thu nhỏ, tranh cãi lớn",
+  "pages": 18,
+  "preview_pages": 4,
+  "free": false,
+  "price": 25000,
+  "no": 26
+ },
+ {
+  "id": "chuong-27",
+  "sort": 27,
+  "title": "Ba năm qua 1.456 chuỗi thư: tổng hợp định lượng và giới hạn của bằng chứng",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 27
+ },
+ {
+  "id": "chuong-28",
+  "sort": 28,
+  "title": "Tiếp nhận từ chủ đầu tư (8/2023 – 6/2024): mười tháng bàn giao qua hộp thư",
+  "pages": 5,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 28
+ },
+ {
+  "id": "chuong-29",
+  "sort": 29,
+  "title": "Phí, thuế và hóa đơn: những con số trên phiếu báo phí",
+  "pages": 13,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 29
+ },
+ {
+  "id": "chuong-30",
+  "sort": 30,
+  "title": "An ninh, giao thông nội khu và ứng xử: đời sống hằng ngày qua hộp thư",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 30
+ },
+ {
+  "id": "chuong-31",
+  "sort": 31,
+  "title": "Bàn giao cho nhiệm kỳ II: danh mục việc còn dang dở và bộ công cụ đề xuất",
+  "pages": 12,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 31
+ },
+ {
+  "id": "chuong-32",
+  "sort": 32,
+  "title": "Vai trò của Phó Trưởng Ban quản trị: quy định, thực tiễn và đánh giá từ nhiều nguồn",
+  "pages": 26,
+  "preview_pages": 4,
+  "free": false,
+  "price": 25000,
+  "no": 32
+ },
+ {
+  "id": "chuong-33",
+  "sort": 33,
+  "title": "Tổ chức Hội nghị nhà chung cư: quy trình rút ra từ năm kỳ hội nghị tại Akari City",
+  "pages": 9,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 33
+ },
+ {
+  "id": "chuong-34",
+  "sort": 34,
+  "title": "Quy trình quản lý kinh phí bảo trì: từ tiếp nhận, gửi tiền đến chi và quyết toán",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 34
+ },
+ {
+  "id": "chuong-35",
+  "sort": 35,
+  "title": "Công khai tài chính hằng tháng: lịch công bố, loại tài liệu và trách nhiệm",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 35
+ },
+ {
+  "id": "chuong-36",
+  "sort": 36,
+  "title": "Tiếp nhận và trả lời phản ánh của cư dân: thời hạn, kênh và sổ theo dõi",
+  "pages": 10,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 36
+ },
+ {
+  "id": "chuong-37",
+  "sort": 37,
+  "title": "Camera an ninh hành lang: hồ sơ ba năm và những điều thông báo tháng 12/2026 chưa nói đủ",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 37
+ },
+ {
+  "id": "chuong-38",
+  "sort": 38,
+  "title": "Hội nghị nhà chung cư trong pháp luật hiện hành và Luật Nhà ở 2026: bình luận và áp dụng tại Akari City",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 38
+ },
+ {
+  "id": "chuong-39",
+  "sort": 39,
+  "title": "Ban quản trị theo Luật Nhà ở 2026: tư cách, nhiệm vụ, thuê dịch vụ chuyên môn và quan hệ với chính quyền, tổ dân phố",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 39
+ },
+ {
+  "id": "chuong-40",
+  "sort": 40,
+  "title": "Phần sở hữu chung, chỗ để xe và khai thác diện tích chung: Luật Nhà ở 2026, Quyết định 19/2026/QĐ-UBND và tình huống Akari City",
+  "pages": 7,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 40
+ },
+ {
+  "id": "chuong-41",
+  "sort": 41,
+  "title": "Phòng cháy chữa cháy và bảo hiểm cháy nổ bắt buộc: khung pháp lý 2025–2026 và bài học sau vụ cháy tháp AK2",
+  "pages": 5,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 41
+ },
+ {
+  "id": "chuong-42",
+  "sort": 42,
+  "title": "Bảo vệ dữ liệu cá nhân trong quản trị chung cư: camera, thư điện tử, nhóm trực tuyến và biên bản hội nghị",
+  "pages": 11,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 42
+ },
+ {
+  "id": "chuong-43",
+  "sort": 43,
+  "title": "Thuế đối với hoạt động của Ban quản trị: ai là người cung cấp dịch vụ?",
+  "pages": 15,
+  "preview_pages": 3,
+  "free": false,
+  "price": 25000,
+  "no": 43
+ },
+ {
+  "id": "chuong-44",
+  "sort": 44,
+  "title": "Hà Nội và các địa phương khác: bốn hồ sơ đối chiếu với Akari City",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 44
+ },
+ {
+  "id": "chuong-45",
+  "sort": 45,
+  "title": "Bốn mô hình quốc tế: Singapore, Hồng Kông, Nhật Bản và New South Wales (Úc)",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 45
+ },
+ {
+  "id": "chuong-46",
+  "sort": 46,
+  "title": "Từ so sánh đến đề xuất: sáu cơ chế có thể đưa vào quy chế Akari City",
+  "pages": 5,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 46
+ },
+ {
+  "id": "chuong-47",
+  "sort": 47,
+  "title": "Kiểm toán độc lập và kiểm soát tài chính quỹ: những câu hỏi cuối nhiệm kỳ I",
+  "pages": 16,
+  "preview_pages": 4,
+  "free": false,
+  "price": 25000,
+  "no": 47
+ },
+ {
+  "id": "chuong-48",
+  "sort": 48,
+  "title": "Bảo hành của chủ đầu tư: trước và sau mốc 60 tháng",
+  "pages": 6,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 48
+ },
+ {
+  "id": "chuong-49",
+  "sort": 49,
+  "title": "Mười điều tác giả sẽ làm khác nếu được làm lại nhiệm kỳ I",
+  "pages": 8,
+  "preview_pages": 2,
+  "free": false,
+  "price": 25000,
+  "no": 49
+ },
+ {
+  "id": "loi-bat",
+  "sort": 50,
+  "title": "Lời bạt",
+  "pages": 3,
+  "preview_pages": 3,
+  "free": true,
+  "price": 0
+ },
+ {
+  "id": "tai-lieu-tham-khao",
+  "sort": 51,
+  "title": "Tài liệu tham khảo",
+  "pages": 17,
+  "preview_pages": 17,
+  "free": true,
+  "price": 0
+ },
+ {
+  "id": "phu-luc",
+  "sort": 52,
+  "title": "Phụ lục A–P",
+  "pages": 115,
+  "preview_pages": 4,
+  "free": false,
+  "price": 25000
+ }
+]

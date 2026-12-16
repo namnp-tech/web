@@ -1,0 +1,24 @@
+// =============================================================
+// CẤU HÌNH WEBSITE — thầy chỉ cần sửa file này
+// =============================================================
+window.SITE_CONFIG = {
+  // Lấy ở Supabase > Project Settings > API. Để trống thì website chạy ở CHẾ ĐỘ THỬ (dữ liệu lưu trong trình duyệt).
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: "",
+
+  // Tài khoản nhận chuyển khoản (dùng để tạo mã VietQR).
+  // BANK_ID là mã ngân hàng theo VietQR, ví dụ: VCB, TCB, ACB, MB, BIDV, ICB (VietinBank), VPB, TPB...
+  BANK_ID: "VCB",
+  ACCOUNT_NO: "0000000000",
+  ACCOUNT_NAME: "NGUYEN PHUONG NAM",
+
+  // Liên hệ hỗ trợ khách hàng
+  CONTACT_ZALO: "",            // ví dụ "0901234567"
+  CONTACT_EMAIL: "",           // ví dụ "email@gmail.com"
+
+  // Giá hiển thị ở CHẾ ĐỘ THỬ. Khi dùng Supabase, giá lấy từ bảng chapters và settings.
+  DEMO_CHAPTER_PRICE: 25000,
+  DEMO_FULL_PRICE: 299000,
+  // Ở chế độ thử, đăng nhập bằng email này để xem trang quản trị.
+  DEMO_ADMIN_EMAIL: "admin@demo.vn"
+};

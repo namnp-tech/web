@@ -345,7 +345,7 @@ function viewAccount(){
     $('#rb').onclick = async () => { const em=$('#re').value.trim(), pw=$('#rp').value, nm=$('#rn').value.trim();
       if (!nm || !em || pw.length < 8) { $('#rm').innerHTML = '<div class="msg err">Vui lòng nhập họ tên, email và mật khẩu từ 8 ký tự.</div>'; return; }
       try { const logged = await api.signUp(em, pw, nm, $('#rph').value.trim()); if (logged) await done(); else $('#rm').innerHTML = '<div class="msg ok">Đã tạo tài khoản. Vui lòng mở email để xác nhận, rồi quay lại đăng nhập.</div>'; }
-      catch (e) { $('#rm').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; } };
+      catch (e) { const m = /rate limit/i.test(e.message) ? 'Hệ thống đang tạm quá tải email xác nhận. Vui lòng thử lại sau ít phút, hoặc nhắn Zalo ' + esc(C.CONTACT_ZALO || '') + ' để được tạo tài khoản giúp.' : /already registered/i.test(e.message) ? 'Email này đã có tài khoản. Vui lòng đăng nhập ở khung bên trái.' : esc(e.message); $('#rm').innerHTML = `<div class="msg err">${m}</div>`; } };
     $('#forgot').onclick = async e => { e.preventDefault(); const em = $('#le').value.trim(); if (!em) { $('#lm').innerHTML = '<div class="msg err">Nhập email trước.</div>'; return; }
       try { await api.resetPw(em); $('#lm').innerHTML = '<div class="msg ok">Đã gửi email đặt lại mật khẩu.</div>'; } catch (er) { $('#lm').innerHTML = `<div class="msg err">${esc(er.message)}</div>`; } };
     return;

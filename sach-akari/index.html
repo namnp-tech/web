@@ -73,8 +73,9 @@ th { font-family:'Montserrat',sans-serif; font-size:12px; color:var(--mute); }
 .pages { display:flex; flex-direction:column; align-items:center; gap:14px; user-select:none; -webkit-user-select:none; }
 .page { position:relative; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.12); max-width:100%; }
 .page canvas { display:block; width:100%; height:auto; }
-.page .wm { position:absolute; inset:0; pointer-events:none; overflow:hidden; display:flex; flex-wrap:wrap; align-content:space-around; justify-content:space-around; opacity:.10; font-family:'Montserrat',sans-serif; font-size:13px; color:#000; transform:rotate(-24deg) scale(1.3); }
-.page .wm span { padding:26px 18px; white-space:nowrap; }
+.page .wm { position:absolute; left:0; right:0; bottom:6px; pointer-events:none; text-align:center; font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:.2px; color:#8a8f99; opacity:.75; }
+.dl .ok { color:var(--ok); } .dl .err { color:var(--bad); }
+.dl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 14px; font-family:'Montserrat',sans-serif; font-size:12.5px; color:var(--mute); }
 .page .ph { height:100%; display:flex; align-items:center; justify-content:center; color:var(--mute); font-family:'Montserrat',sans-serif; font-size:13px; }
 .lock { background:var(--navy); color:#fff; border-radius:10px; padding:22px; text-align:center; margin:20px auto; max-width:680px; }
 .lock h3 { margin:0 0 8px; color:var(--amber); }
@@ -139,7 +140,7 @@ if (!DEMO) {
     async owned(){ const { data } = await sb.from('entitlements').select('chapter_id'); return new Set((data||[]).map(r=>r.chapter_id)); },
     async myOrders(){ const { data } = await sb.from('orders').select('*').order('created_at', { ascending:false }); return data||[]; },
     async createOrder(items, full){ const { data, error } = await sb.rpc('create_order', { p_items:items, p_full:full }); if (error) throw error; return data; },
-    async fullUrl(id){ const { data, error } = await sb.storage.from('chapters').createSignedUrl(id + '.pdf', 600); if (error) throw error; return data.signedUrl; },
+    async fullUrl(id, ext){ const { data, error } = await sb.storage.from('chapters').createSignedUrl(id + '.' + (ext || 'pdf'), 600); if (error) throw error; return data.signedUrl; },
     async allOrders(){ const { data } = await sb.from('orders').select('*').order('created_at', { ascending:false }).limit(500); return data||[]; },
     async profiles(){ const { data } = await sb.from('profiles').select('id,email,full_name,phone,created_at'); return data||[]; },
     async allEnt(){ const { data } = await sb.from('entitlements').select('*').order('granted_at', { ascending:false }); return data||[]; },
@@ -260,9 +261,11 @@ async function viewDoc(id){
         ${!full ? `<button class="btn small amber" id="addThis">Mua chương này · ${fmt(c.price)}</button>` : ''}
       </div></div>
     ${DEMO && full && !c.free ? '<div class="msg info">Chế độ thử: website chưa nối với kho file, nên đang hiển thị bản đọc thử thay cho toàn bộ chương.</div>' : ''}
+    ${full && ME && !DEMO ? `<div class="dl"><span>Tải về đọc offline:</span><button class="btn small" data-dl="epub" data-id="${c.id}">EPUB (iPad, Kindle, máy đọc sách)</button><button class="btn small ghost" data-dl="pdf" data-id="${c.id}">PDF</button><span id="dlm"></span></div>` : ''}
     <div class="pages" id="pages"><div class="msg info">Đang tải…</div></div>
     <div id="after"></div>`;
   const add = $('#addThis'); if (add) add.onclick = () => { cart.add(id); location.hash = '#/gio-hang'; };
+  bindDl(app);
   let url;
   try { url = (full && !c.free) ? await api.fullUrl(id) : 'preview/' + id + '.pdf'; }
   catch (e) { $('#pages').innerHTML = `<div class="msg err">Không mở được file: ${esc(e.message)}. Vui lòng liên hệ tác giả.</div>`; return; }
@@ -272,6 +275,44 @@ async function viewDoc(id){
     <button class="btn amber" id="b1">Mua chương này</button> <button class="btn ghost" style="color:#fff;border-color:#fff" id="b2">Mua trọn bộ</button></div>`;
   if (!full) { $('#b1').onclick = () => { cart.add(id); location.hash = '#/gio-hang'; }; $('#b2').onclick = () => checkout([], true); }
 }
+
+// ---------------------------------------------------------------- Tải về (ebook cá nhân hóa)
+const libs = {};
+function loadLib(name, src){ return libs[name] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => ok(window[name]); s.onerror = () => no(new Error('Không tải được thư viện ' + name)); document.head.appendChild(s); }); }
+const ascii = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+function saveBlob(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+const fileName = (id, ext) => 'Akari City - ' + (id === 'toan-bo' ? 'Tron bo' : ascii(label(CH.list.find(x=>x.id===id)) || id)) + '.' + ext;
+async function download(id, ext, msg){
+  const say = (t, cls) => { if (msg) msg.innerHTML = t ? `<span class="${cls||''}">${t}</span>` : ''; };
+  say('Đang chuẩn bị tệp…');
+  try {
+    const unit = CH.list.find(x=>x.id===id);
+    const res = await fetch(unit?.free && ext === 'pdf' ? 'preview/' + id + '.pdf' : await api.fullUrl(id, ext)); if (!res.ok) throw new Error(res.status === 400 || res.status === 404 ? 'tệp chưa có trên hệ thống' : 'lỗi ' + res.status);
+    const buf = await res.arrayBuffer(); const who = ME?.email || ''; const day = new Date().toLocaleDateString('vi-VN');
+    let blob;
+    if (ext === 'pdf') {
+      const PDFLib = await loadLib('PDFLib', 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js');
+      const doc = await PDFLib.PDFDocument.load(buf); const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+      const line = ascii('Ban dien tu cua ' + who + ' - tai ngay ' + day + ' - vui long khong chia se');
+      for (const pg of doc.getPages()) { const { width } = pg.getSize(); const w = font.widthOfTextAtSize(line, 6.5); pg.drawText(line, { x:(width - w) / 2, y:10, size:6.5, font, color:PDFLib.rgb(.55,.57,.6) }); }
+      doc.setSubject('Ban dien tu cua ' + who); doc.setKeywords([who]);
+      blob = new Blob([await doc.save()], { type:'application/pdf' });
+    } else {
+      const JSZip = await loadLib('JSZip', 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');
+      const zip = await JSZip.loadAsync(buf);
+      const note = `<p class="ban-quyen">Bản sách điện tử của <b>${esc(who)}</b>, tải ngày ${day}.<br/>Cảm ơn bạn đã mua sách. Vui lòng không chia sẻ tệp này.</p>`;
+      const tp = zip.file('EPUB/text/title_page.xhtml');
+      if (tp) zip.file('EPUB/text/title_page.xhtml', (await tp.async('string')).replace('</body>', note + '</body>'));
+      const opf = zip.file('EPUB/content.opf');
+      if (opf) zip.file('EPUB/content.opf', (await opf.async('string')).replace('</metadata>', `<dc:rights>Bản của ${esc(who)}</dc:rights></metadata>`));
+      zip.file('mimetype', 'application/epub+zip', { compression:'STORE' });
+      blob = await zip.generateAsync({ type:'blob', mimeType:'application/epub+zip', compression:'DEFLATE' });
+    }
+    saveBlob(blob, fileName(id, ext));
+    say(ext === 'epub' ? 'Đã tải. Trên iPad: mở tệp và chọn "Sách" (Books).' : 'Đã tải.', 'ok');
+  } catch (e) { say('Chưa tải được: ' + esc(e.message) + '. Nhắn Zalo ' + esc(C.CONTACT_ZALO || '') + ' để được gửi tệp.', 'err'); }
+}
+function bindDl(root){ root.querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => { b.disabled = true; await download(b.dataset.id, b.dataset.dl, root.querySelector('#dlm')); b.disabled = false; }); }
 
 async function renderPdf(url, box, watermark){
   if (!window.pdfjsLib) { box.innerHTML = '<div class="msg err">Không tải được trình đọc PDF.</div>'; return; }
@@ -289,7 +330,7 @@ async function renderPdf(url, box, watermark){
   }, { rootMargin:'800px' });
   for (let n = 1; n <= pdf.numPages; n++) {
     const el = document.createElement('div'); el.className = 'page'; el.dataset.n = n; el.style.width = W + 'px'; el.style.height = (W * ratio) + 'px';
-    el.innerHTML = '<div class="ph">Trang ' + n + '</div>' + (watermark ? '<div class="wm">' + ('<span>' + esc(watermark) + '</span>').repeat(40) + '</div>' : '');
+    el.innerHTML = '<div class="ph">Trang ' + n + '</div>' + (watermark ? '<div class="wm">Bản đọc của ' + esc(watermark) + ' · Trang ' + n + '/' + pdf.numPages + '</div>' : '');
     el.oncontextmenu = e => e.preventDefault();
     box.appendChild(el); io.observe(el);
   }
@@ -366,12 +407,15 @@ function viewAccount(){
     app.innerHTML = `<div class="viewer-head"><div><h2 style="margin:0">Tài khoản của bạn</h2><div style="font-family:Montserrat;font-size:13px;color:var(--mute);margin-top:4px">${esc(ME.name)} · ${esc(ME.email)}</div></div>
       <button class="btn ghost small" id="out">Đăng xuất</button></div>
       <h2>Thư viện</h2>
-      ${mine.length ? `<div class="list">${mine.map(c=>`<div class="row"><div class="no">${label(c)}</div><div class="t">${esc(c.title)}</div><div class="act"><a class="btn small" href="#/doc/${c.id}">Đọc</a></div></div>`).join('')}</div>`
+      ${OWN.has('ALL') ? `<div class="card" style="margin-bottom:12px"><b>Trọn bộ sách dạng ebook</b><p style="margin:6px 0 10px">Một tệp EPUB duy nhất có đủ mục lục, mở được trên iPad (Sách/Books), Kindle, Kobo, Google Play Sách và các máy đọc sách.</p><button class="btn amber" data-dl="epub" data-id="toan-bo">Tải trọn bộ EPUB</button></div>` : ''}
+      <p class="dl" style="margin-top:-4px">Bấm EPUB để đọc trên iPad, Kindle hoặc máy đọc sách; PDF giữ nguyên dàn trang như sách in. Mỗi tệp tải về ghi email của bạn ở trang đầu. <span id="dlm"></span></p>
+      ${mine.length ? `<div class="list">${mine.map(c=>`<div class="row"><div class="no">${label(c)}</div><div class="t">${esc(c.title)}</div><div class="act"><a class="btn small" href="#/doc/${c.id}">Đọc</a> <button class="btn small ghost" data-dl="epub" data-id="${c.id}">EPUB</button> <button class="btn small ghost" data-dl="pdf" data-id="${c.id}">PDF</button></div></div>`).join('')}</div>`
         : '<div class="card">Bạn chưa mua chương nào. <a href="#/">Xem mục lục</a>.</div>'}
       <h2>Đơn hàng</h2>
       ${orders.length ? `<div class="card"><table><tr><th>Mã đơn</th><th>Nội dung</th><th>Số tiền</th><th>Trạng thái</th></tr>
         ${orders.map(o=>`<tr><td><a href="#/don/${o.id}">${esc(o.code)}</a></td><td>${esc(orderWhat(o))}</td><td>${fmt(o.amount)}</td><td>${ST[o.status]}</td></tr>`).join('')}</table></div>` : '<div class="card">Chưa có đơn hàng.</div>'}`;
     $('#out').onclick = async () => { await api.signOut(); await refresh(); location.hash = '#/'; };
+    bindDl(app);
   })();
 }
 

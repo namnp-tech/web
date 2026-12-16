@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị nhà chung cư từ thực tiễn Akari City — Sách điện tử</title>
+<meta name="description" content="Sách chuyên khảo của Nguyễn Phương Nam: ba năm nhiệm kỳ Ban Quản trị nhà chung cư Akari City và khung pháp lý 2027. Đọc thử miễn phí, mua từng chương hoặc trọn bộ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root { --navy:#14213d; --navy2:#1f3157; --amber:#e9a23b; --cream:#f7f3ec; --ink:#1d2433; --mute:#5d6575; --line:#e3ddd2; --ok:#2f7d4f; --bad:#b23b3b; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Lora',Georgia,serif; color:var(--ink); background:var(--cream); }
+a { color:var(--navy2); }
+button, .btn { font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; background:var(--navy); color:#fff; text-decoration:none; display:inline-block; }
+.btn.amber { background:var(--amber); color:var(--navy); }
+.btn.ghost { background:transparent; color:var(--navy); border:1.5px solid var(--navy); }
+.btn.small { padding:6px 10px; font-size:12.5px; }
+.btn.red { background:var(--bad); }
+button:disabled { opacity:.5; cursor:default; }
+header { background:var(--navy); color:#fff; position:sticky; top:0; z-index:20; }
+header .wrap { display:flex; align-items:center; gap:18px; padding:12px 20px; max-width:1100px; margin:0 auto; }
+header .brand { font-weight:700; font-size:17px; color:#fff; text-decoration:none; flex:1; line-height:1.25; }
+header .brand span { color:var(--amber); }
+header nav a { color:#fff; font-family:'Montserrat',sans-serif; font-size:13.5px; font-weight:600; text-decoration:none; margin-left:14px; }
+header nav a .badge { background:var(--amber); color:var(--navy); border-radius:10px; padding:1px 7px; font-size:11.5px; margin-left:4px; }
+main { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+.demo { background:#fff4d6; border-bottom:1px solid #ecd08a; font-family:'Montserrat',sans-serif; font-size:12.5px; text-align:center; padding:6px 12px; color:#6b4f12; }
+.hero { display:grid; grid-template-columns:260px 1fr; gap:36px; align-items:center; margin:12px 0 34px; }
+.hero img { width:100%; border-radius:6px; box-shadow:0 10px 30px rgba(20,33,61,.3); }
+.hero h1 { font-size:32px; line-height:1.2; margin:0 0 6px; color:var(--navy); }
+.hero h1 span { color:#b8761a; }
+.hero .sub { font-style:italic; font-size:18px; color:var(--mute); margin:0 0 14px; }
+.hero p { line-height:1.65; margin:0 0 12px; }
+.kick { font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:.25em; color:#b8761a; font-weight:700; }
+.price-box { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:18px; }
+.price-box .big { font-family:'Montserrat',sans-serif; font-weight:700; font-size:22px; color:var(--navy); }
+h2 { color:var(--navy); font-size:22px; margin:30px 0 12px; }
+.tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+.tools input { flex:1; min-width:200px; }
+input, select { font:inherit; font-size:15px; padding:9px 12px; border:1.5px solid var(--line); border-radius:8px; background:#fff; width:100%; }
+.list { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.row { display:grid; grid-template-columns:70px 1fr auto; gap:14px; align-items:center; padding:12px 16px; border-top:1px solid var(--line); }
+.row:first-child { border-top:0; }
+.row .no { font-family:'Montserrat',sans-serif; font-weight:700; color:#b8761a; font-size:13px; }
+.row .t { line-height:1.35; }
+.row .meta { font-family:'Montserrat',sans-serif; font-size:12px; color:var(--mute); margin-top:3px; }
+.row .act { display:flex; gap:8px; align-items:center; justify-content:flex-end; flex-wrap:wrap; }
+.tag { font-family:'Montserrat',sans-serif; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:20px; }
+.tag.free { background:#e3f2e8; color:var(--ok); }
+.tag.own { background:#dfe8fb; color:#24479a; }
+.tag.pend { background:#fff0d4; color:#8a5a00; }
+.tag.cancel { background:#f6dede; color:var(--bad); }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+label { font-family:'Montserrat',sans-serif; font-size:12.5px; font-weight:600; color:var(--mute); display:block; margin:10px 0 4px; }
+.msg { font-family:'Montserrat',sans-serif; font-size:13.5px; padding:10px 12px; border-radius:8px; margin:10px 0; }
+.msg.err { background:#f9e1e1; color:var(--bad); }
+.msg.ok { background:#e1f3e7; color:var(--ok); }
+.msg.info { background:#e8eef9; color:#24479a; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-family:'Montserrat',sans-serif; font-size:12px; color:var(--mute); }
+.viewer-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px; }
+.viewer-head h1 { font-size:22px; color:var(--navy); margin:0; line-height:1.3; }
+.pages { display:flex; flex-direction:column; align-items:center; gap:14px; user-select:none; -webkit-user-select:none; }
+.page { position:relative; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.12); max-width:100%; }
+.page canvas { display:block; width:100%; height:auto; }
+.page .wm { position:absolute; inset:0; pointer-events:none; overflow:hidden; display:flex; flex-wrap:wrap; align-content:space-around; justify-content:space-around; opacity:.10; font-family:'Montserrat',sans-serif; font-size:13px; color:#000; transform:rotate(-24deg) scale(1.3); }
+.page .wm span { padding:26px 18px; white-space:nowrap; }
+.page .ph { height:100%; display:flex; align-items:center; justify-content:center; color:var(--mute); font-family:'Montserrat',sans-serif; font-size:13px; }
+.lock { background:var(--navy); color:#fff; border-radius:10px; padding:22px; text-align:center; margin:20px auto; max-width:680px; }
+.lock h3 { margin:0 0 8px; color:var(--amber); }
+.lock p { margin:0 0 14px; line-height:1.6; }
+.qr { display:grid; grid-template-columns:240px 1fr; gap:24px; align-items:start; }
+.qr img { width:100%; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.kv { font-size:15px; line-height:1.9; }
+.kv b { font-family:'Montserrat',sans-serif; font-size:13px; color:var(--mute); display:inline-block; min-width:130px; font-weight:600; }
+.code { font-family:'Montserrat',sans-serif; font-weight:700; background:#fff4d6; padding:2px 8px; border-radius:6px; }
+footer { text-align:center; font-family:'Montserrat',sans-serif; font-size:12px; color:var(--mute); padding:30px 20px; border-top:1px solid var(--line); }
+.hidden { display:none !important; }
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; } .hero img { max-width:220px; margin:0 auto; display:block; }
+  .grid2, .qr { grid-template-columns:1fr; } .row { grid-template-columns:52px 1fr; } .row .act { grid-column:1/-1; justify-content:flex-start; }
+  header nav a { margin-left:9px; font-size:12.5px; } header .brand { font-size:14px; }
+}
+@media print { body { display:none; } }
+</style>
+</head>
+<body>
+<div id="demo" class="demo hidden">Đang chạy ở chế độ thử: tài khoản và đơn hàng chỉ lưu trong trình duyệt này. Đăng nhập bằng <b id="demoAdmin"></b> để xem trang quản trị.</div>
+<header><div class="wrap">
+  <a class="brand" href="#/">Quản trị nhà chung cư <span>từ thực tiễn Akari City</span></a>
+  <nav>
+    <a href="#/">Mục lục</a>
+    <a href="#/gio-hang">Giỏ hàng<span class="badge hidden" id="cartBadge">0</span></a>
+    <a href="#/tai-khoan" id="navAcc">Đăng nhập</a>
+    <a href="#/quan-tri" id="navAdmin" class="hidden">Quản trị</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer>© 2026 Nguyễn Phương Nam. Sách được bảo hộ quyền tác giả; vui lòng không sao chép, chia sẻ tài khoản hoặc phát tán nội dung đã mua.<br><span id="contact"></span></footer>
+
+<script>
+(function(){
+const C = window.SITE_CONFIG || {};
+const DEMO = !C.SUPABASE_URL || !C.SUPABASE_ANON_KEY;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const fmt = n => (n||0).toLocaleString('vi-VN') + ' đ';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// ---------------------------------------------------------------- Backend
+let api;
+if (!DEMO) {
+  const sb = supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+  api = {
+    async session(){ const { data } = await sb.auth.getSession(); const u = data.session?.user; if(!u) return null;
+      const { data:p } = await sb.from('profiles').select('*').eq('id', u.id).maybeSingle();
+      return { id:u.id, email:u.email, admin: !!p?.is_admin, name: p?.full_name || '' }; },
+    async signUp(email, pw, name, phone){ const { data, error } = await sb.auth.signUp({ email, password:pw, options:{ data:{ full_name:name, phone }, emailRedirectTo: location.href.split('#')[0] } }); if (error) throw error; return !!data.session; },
+    async signIn(email, pw){ const { error } = await sb.auth.signInWithPassword({ email, password:pw }); if (error) throw error; },
+    async signOut(){ await sb.auth.signOut(); },
+    async resetPw(email){ const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] }); if (error) throw error; },
+    async chapters(){ const { data, error } = await sb.from('chapters').select('*').order('sort'); if (error) throw error;
+      const { data:s } = await sb.from('settings').select('*').eq('key','full_price').maybeSingle();
+      return { list:data, fullPrice: parseInt(s?.value || '0') }; },
+    async owned(){ const { data } = await sb.from('entitlements').select('chapter_id'); return new Set((data||[]).map(r=>r.chapter_id)); },
+    async myOrders(){ const { data } = await sb.from('orders').select('*').order('created_at', { ascending:false }); return data||[]; },
+    async createOrder(items, full){ const { data, error } = await sb.rpc('create_order', { p_items:items, p_full:full }); if (error) throw error; return data; },
+    async fullUrl(id){ const { data, error } = await sb.storage.from('chapters').createSignedUrl(id + '.pdf', 600); if (error) throw error; return data.signedUrl; },
+    async allOrders(){ const { data } = await sb.from('orders').select('*').order('created_at', { ascending:false }).limit(500); return data||[]; },
+    async profiles(){ const { data } = await sb.from('profiles').select('id,email,full_name,phone,created_at'); return data||[]; },
+    async allEnt(){ const { data } = await sb.from('entitlements').select('*').order('granted_at', { ascending:false }); return data||[]; },
+    async confirm(id){ const { error } = await sb.rpc('confirm_order', { p_order:id }); if (error) throw error; },
+    async cancel(id){ const { error } = await sb.rpc('cancel_order', { p_order:id }); if (error) throw error; },
+    async grant(email, chs){ const { data, error } = await sb.rpc('grant_access', { p_email:email, p_chapters:chs }); if (error) throw error; return data; },
+    async revoke(uid, ch){ const { error } = await sb.rpc('revoke_access', { p_user:uid, p_chapter:ch }); if (error) throw error; },
+    onChange(cb){ sb.auth.onAuthStateChange(() => cb()); }
+  };
+} else {
+  // Chế độ thử: mô phỏng máy chủ bằng localStorage
+  const db = () => store.get('demo_db', { users:[], orders:[], ent:[] });
+  const save = d => store.set('demo_db', d);
+  let cache = null;
+  api = {
+    async session(){ const id = store.get('demo_uid', null); const u = db().users.find(x=>x.id===id); if(!u) return null; return { id:u.id, email:u.email, admin: u.email===C.DEMO_ADMIN_EMAIL, name:u.name }; },
+    async signUp(email, pw, name, phone){ const d=db(); if (d.users.some(u=>u.email===email)) throw new Error('Email đã được đăng ký'); const u={ id:'u'+Date.now(), email, pw, name, phone, created_at:new Date().toISOString() }; d.users.push(u); save(d); store.set('demo_uid', u.id); return true; },
+    async signIn(email, pw){ const d=db(); let u=d.users.find(x=>x.email===email);
+      if (!u && email===C.DEMO_ADMIN_EMAIL) { u={ id:'admin', email, pw, name:'Quản trị viên', created_at:new Date().toISOString() }; d.users.push(u); save(d); }
+      if (!u || u.pw!==pw) throw new Error('Sai email hoặc mật khẩu'); store.set('demo_uid', u.id); },
+    async signOut(){ store.set('demo_uid', null); },
+    async resetPw(){ throw new Error('Chế độ thử không gửi email.'); },
+    async chapters(){ if(!cache){ const r = await fetch('chapters.json'); cache = await r.json(); cache.forEach(c=>{ if(!c.free) c.price=C.DEMO_CHAPTER_PRICE; }); } return { list:cache, fullPrice:C.DEMO_FULL_PRICE }; },
+    async owned(){ const s = await api.session(); return new Set(db().ent.filter(e=>e.user_id===s?.id).map(e=>e.chapter_id)); },
+    async myOrders(){ const s = await api.session(); return db().orders.filter(o=>o.user_id===s?.id).reverse(); },
+    async createOrder(items, full){ const s = await api.session(); const { list, fullPrice } = await api.chapters(); const own = await api.owned();
+      const it = full ? [] : list.filter(c=>items.includes(c.id) && !c.free && !own.has(c.id) && !own.has('ALL')).map(c=>c.id);
+      if (!full && !it.length) throw new Error('Giỏ hàng trống hoặc bạn đã có các chương này');
+      const amount = full ? fullPrice : it.length * C.DEMO_CHAPTER_PRICE;
+      const o = { id:Date.now(), code:'AKARI '+String(Math.floor(Math.random()*1e6)).padStart(6,'0'), user_id:s.id, items:it, is_full:full, amount, status:'pending', created_at:new Date().toISOString() };
+      const d=db(); d.orders.push(o); save(d); return o; },
+    async fullUrl(id){ return 'preview/' + id + '.pdf'; },
+    async allOrders(){ return db().orders.slice().reverse(); },
+    async profiles(){ return db().users.map(u=>({ id:u.id, email:u.email, full_name:u.name, phone:u.phone, created_at:u.created_at })); },
+    async allEnt(){ return db().ent.slice().reverse(); },
+    async confirm(id){ const d=db(); const o=d.orders.find(x=>x.id===id); o.status='paid'; o.paid_at=new Date().toISOString();
+      (o.is_full?['ALL']:o.items).forEach(ch=>{ if(!d.ent.some(e=>e.user_id===o.user_id&&e.chapter_id===ch)) d.ent.push({ user_id:o.user_id, chapter_id:ch, order_id:o.id, granted_at:new Date().toISOString() }); }); save(d); },
+    async cancel(id){ const d=db(); const o=d.orders.find(x=>x.id===id); if(o.status==='pending') o.status='cancelled'; save(d); },
+    async grant(email, chs){ const d=db(); const u=d.users.find(x=>x.email.toLowerCase()===email.toLowerCase()); if(!u) throw new Error('Email này chưa đăng ký tài khoản trên website'); let n=0;
+      chs.forEach(ch=>{ if(!d.ent.some(e=>e.user_id===u.id&&e.chapter_id===ch)){ d.ent.push({ user_id:u.id, chapter_id:ch, granted_at:new Date().toISOString() }); n++; } }); save(d); return n; },
+    async revoke(uid, ch){ const d=db(); d.ent=d.ent.filter(e=>!(e.user_id===uid&&e.chapter_id===ch)); save(d); },
+    onChange(){}
+  };
+  $('#demo').classList.remove('hidden'); $('#demoAdmin').textContent = C.DEMO_ADMIN_EMAIL;
+}
+
+// ---------------------------------------------------------------- State
+let ME = null, CH = { list:[], fullPrice:0 }, OWN = new Set();
+const cart = { get(){ return store.get('cart', []); }, set(v){ store.set('cart', v); badge(); }, add(id){ const c=cart.get(); if(!c.includes(id)) c.push(id); cart.set(c); }, del(id){ cart.set(cart.get().filter(x=>x!==id)); } };
+function badge(){ const n = cart.get().length; const b=$('#cartBadge'); b.textContent=n; b.classList.toggle('hidden', !n); }
+const label = c => c.no ? 'Chương ' + c.no : ({'phu-luc':'Phụ lục','mo-dau':'Mở đầu','loi-bat':'Lời bạt','tai-lieu-tham-khao':'Tài liệu'}[c.id] || '');
+const has = id => { const c = CH.list.find(x=>x.id===id); return (c && c.free) || OWN.has(id) || OWN.has('ALL'); };
+
+async function refresh(){
+  ME = await api.session();
+  CH = await api.chapters();
+  OWN = ME ? await api.owned() : new Set();
+  $('#navAcc').textContent = ME ? 'Tài khoản' : 'Đăng nhập';
+  $('#navAdmin').classList.toggle('hidden', !ME?.admin);
+  badge();
+  const ct=[]; if (C.CONTACT_ZALO) ct.push('Zalo: '+esc(C.CONTACT_ZALO)); if (C.CONTACT_EMAIL) ct.push('Email: '+esc(C.CONTACT_EMAIL));
+  $('#contact').innerHTML = ct.length ? 'Hỗ trợ: ' + ct.join(' · ') : '';
+}
+
+// ---------------------------------------------------------------- Views
+function viewHome(){
+  const paid = CH.list.filter(c=>!c.free);
+  const sum = paid.reduce((a,c)=>a+c.price,0);
+  app.innerHTML = `
+  <section class="hero">
+    <img src="bia.jpg" alt="Bìa sách Quản trị nhà chung cư từ thực tiễn Akari City">
+    <div>
+      <div class="kick">SÁCH CHUYÊN KHẢO · BẢN ĐIỆN TỬ</div>
+      <h1>Quản trị nhà chung cư <span>từ thực tiễn Akari City</span></h1>
+      <p class="sub">Ba năm nhiệm kỳ Ban Quản trị và khung pháp lý 2027 — Nguyễn Phương Nam</p>
+      <p>Hồ sơ đầy đủ về nhiệm kỳ đầu tiên của Ban Quản trị nhà chung cư Akari City (2023–2026), do chính một thành viên Ban Quản trị viết: hội nghị nhà chung cư, quỹ bảo trì, quỹ vận hành, phòng cháy chữa cháy, những lần bị cư dân chất vấn, và mười điều tác giả sẽ làm khác nếu được làm lại.</p>
+      <p>49 chương, 15 phụ lục, ${CH.list.reduce((a,c)=>a+c.pages,0)} trang. Mỗi chương có phần đọc thử miễn phí; Lời nói đầu, Lời bạt và Tài liệu tham khảo đọc miễn phí toàn bộ.</p>
+      <div class="price-box">
+        ${OWN.has('ALL') ? '<span class="tag own">Bạn đã sở hữu trọn bộ</span> <a class="btn" href="#/doc/chuong-01">Đọc ngay</a>'
+          : `<span class="big">${fmt(CH.fullPrice)}</span><span style="color:var(--mute);font-size:14px">trọn bộ (mua lẻ ${paid.length} phần: ${fmt(sum)})</span>
+             <button class="btn amber" id="buyFull">Mua trọn bộ</button>`}
+        <a class="btn ghost" href="#/doc/mo-dau">Đọc thử phần mở đầu</a>
+      </div>
+    </div>
+  </section>
+  <h2>Mục lục</h2>
+  <div class="tools"><input id="q" placeholder="Tìm chương theo tên hoặc số…"></div>
+  <div class="list" id="list"></div>`;
+  const draw = () => {
+    const q = ($('#q').value||'').toLowerCase().trim(); const inCart = cart.get();
+    $('#list').innerHTML = CH.list.filter(c => !q || (label(c)+' '+c.title).toLowerCase().includes(q)).map(c => {
+      let right;
+      if (c.free) right = `<span class="tag free">Miễn phí</span><a class="btn small" href="#/doc/${c.id}">Đọc</a>`;
+      else if (has(c.id)) right = `<span class="tag own">Đã mua</span><a class="btn small" href="#/doc/${c.id}">Đọc</a>`;
+      else right = `<span style="font-family:Montserrat;font-weight:700;font-size:14px">${fmt(c.price)}</span>
+        <a class="btn small ghost" href="#/doc/${c.id}">Đọc thử</a>
+        ${inCart.includes(c.id) ? '<a class="btn small" href="#/gio-hang">Trong giỏ</a>' : `<button class="btn small amber" data-add="${c.id}">Thêm vào giỏ</button>`}`;
+      return `<div class="row"><div class="no">${label(c)}</div><div><div class="t">${esc(c.title)}</div>
+        <div class="meta">${c.pages} trang${c.free ? '' : ' · đọc thử ' + c.preview_pages + ' trang'}</div></div><div class="act">${right}</div></div>`;
+    }).join('');
+  };
+  draw(); $('#q').oninput = draw;
+  $('#list').onclick = e => { const id = e.target.dataset.add; if (id) { cart.add(id); draw(); } };
+  const bf = $('#buyFull'); if (bf) bf.onclick = () => checkout([], true);
+}
+
+async function viewDoc(id){
+  const c = CH.list.find(x=>x.id===id); if (!c) { app.innerHTML = '<div class="msg err">Không tìm thấy chương.</div>'; return; }
+  const full = has(id);
+  const idx = CH.list.indexOf(c), prev = CH.list[idx-1], next = CH.list[idx+1];
+  app.innerHTML = `
+    <div class="viewer-head"><div><div class="kick">${label(c).toUpperCase()}</div><h1>${esc(c.title)}</h1>
+      <div class="meta" style="font-family:Montserrat;font-size:12.5px;color:var(--mute);margin-top:4px">${full ? c.pages + ' trang' : 'Đang xem ' + c.preview_pages + ' / ' + c.pages + ' trang đọc thử'}</div></div>
+      <div class="act" style="display:flex;gap:8px;flex-wrap:wrap">
+        ${prev ? `<a class="btn small ghost" href="#/doc/${prev.id}">‹ ${label(prev)}</a>` : ''}
+        ${next ? `<a class="btn small ghost" href="#/doc/${next.id}">${label(next)} ›</a>` : ''}
+        ${!full ? `<button class="btn small amber" id="addThis">Mua chương này · ${fmt(c.price)}</button>` : ''}
+      </div></div>
+    ${DEMO && full && !c.free ? '<div class="msg info">Chế độ thử: website chưa nối với kho file, nên đang hiển thị bản đọc thử thay cho toàn bộ chương.</div>' : ''}
+    <div class="pages" id="pages"><div class="msg info">Đang tải…</div></div>
+    <div id="after"></div>`;
+  const add = $('#addThis'); if (add) add.onclick = () => { cart.add(id); location.hash = '#/gio-hang'; };
+  let url;
+  try { url = (full && !c.free) ? await api.fullUrl(id) : 'preview/' + id + '.pdf'; }
+  catch (e) { $('#pages').innerHTML = `<div class="msg err">Không mở được file: ${esc(e.message)}. Vui lòng liên hệ tác giả.</div>`; return; }
+  await renderPdf(url, $('#pages'), full && !c.free ? (ME?.email || '') : '');
+  if (!full) $('#after').innerHTML = `<div class="lock"><h3>Hết phần đọc thử</h3>
+    <p>Còn ${c.pages - c.preview_pages} trang nữa. Mua chương này với giá ${fmt(c.price)}, hoặc mua trọn bộ ${fmt(CH.fullPrice)} để đọc toàn bộ ${CH.list.length} phần của sách.</p>
+    <button class="btn amber" id="b1">Mua chương này</button> <button class="btn ghost" style="color:#fff;border-color:#fff" id="b2">Mua trọn bộ</button></div>`;
+  if (!full) { $('#b1').onclick = () => { cart.add(id); location.hash = '#/gio-hang'; }; $('#b2').onclick = () => checkout([], true); }
+}
+
+async function renderPdf(url, box, watermark){
+  if (!window.pdfjsLib) { box.innerHTML = '<div class="msg err">Không tải được trình đọc PDF.</div>'; return; }
+  let pdf;
+  try { pdf = await pdfjsLib.getDocument({ url }).promise; }
+  catch (e) { box.innerHTML = `<div class="msg err">Không mở được file (${esc(e.message)}).</div>`; return; }
+  box.innerHTML = '';
+  const W = Math.min(820, box.clientWidth || 820);
+  const first = await pdf.getPage(1); const vp1 = first.getViewport({ scale:1 }); const ratio = vp1.height / vp1.width;
+  const io = new IntersectionObserver(async ents => {
+    for (const en of ents) { if (!en.isIntersecting) continue; const el = en.target; io.unobserve(el);
+      const page = await pdf.getPage(+el.dataset.n); const scale = (W / page.getViewport({ scale:1 }).width) * Math.min(2, window.devicePixelRatio || 1);
+      const vp = page.getViewport({ scale }); const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+      await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; el.querySelector('.ph')?.remove(); el.prepend(cv); }
+  }, { rootMargin:'800px' });
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const el = document.createElement('div'); el.className = 'page'; el.dataset.n = n; el.style.width = W + 'px'; el.style.height = (W * ratio) + 'px';
+    el.innerHTML = '<div class="ph">Trang ' + n + '</div>' + (watermark ? '<div class="wm">' + ('<span>' + esc(watermark) + '</span>').repeat(40) + '</div>' : '');
+    el.oncontextmenu = e => e.preventDefault();
+    box.appendChild(el); io.observe(el);
+  }
+  box.querySelectorAll('.page').forEach(el => { el.style.height = ''; el.style.minHeight = (W * ratio) + 'px'; });
+}
+
+function viewCart(){
+  const items = CH.list.filter(c => cart.get().includes(c.id) && !has(c.id));
+  const sum = items.reduce((a,c)=>a+c.price,0);
+  app.innerHTML = `<h2>Giỏ hàng</h2>
+    ${items.length ? `<div class="list">${items.map(c=>`<div class="row"><div class="no">${label(c)}</div><div class="t">${esc(c.title)}</div>
+      <div class="act"><b style="font-family:Montserrat">${fmt(c.price)}</b><button class="btn small ghost" data-del="${c.id}">Bỏ</button></div></div>`).join('')}</div>
+      <div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div><div style="font-family:Montserrat;font-size:13px;color:var(--mute)">Tổng cộng ${items.length} phần</div><div style="font-family:Montserrat;font-weight:700;font-size:22px">${fmt(sum)}</div>
+        ${sum >= CH.fullPrice ? `<div class="msg info" style="margin:8px 0 0">Mua trọn bộ chỉ ${fmt(CH.fullPrice)}, rẻ hơn tổng các phần bạn đang chọn.</div>` : ''}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="full">Mua trọn bộ · ${fmt(CH.fullPrice)}</button><button class="btn amber" id="pay">Đặt mua ${items.length} phần</button></div>
+      </div>`
+    : `<div class="card">Giỏ hàng đang trống. <a href="#/">Xem mục lục</a> để chọn chương, hoặc <button class="btn small amber" id="full">Mua trọn bộ · ${fmt(CH.fullPrice)}</button></div>`}`;
+  app.onclick = e => { const id = e.target.dataset?.del; if (id) { cart.del(id); viewCart(); } };
+  const p = $('#pay'); if (p) p.onclick = () => checkout(items.map(c=>c.id), false);
+  $('#full').onclick = () => checkout([], true);
+}
+
+async function checkout(items, full){
+  if (!ME) { store.set('after_login', { items, full }); location.hash = '#/tai-khoan'; return; }
+  if (full && OWN.has('ALL')) { alert('Bạn đã sở hữu trọn bộ.'); return; }
+  try { const o = await api.createOrder(items, full); if (!full) cart.set(cart.get().filter(x=>!items.includes(x))); location.hash = '#/don/' + o.id; }
+  catch (e) { alert(e.message); }
+}
+
+function qrUrl(o){ return `https://img.vietqr.io/image/${encodeURIComponent(C.BANK_ID)}-${encodeURIComponent(C.ACCOUNT_NO)}-compact2.png?amount=${o.amount}&addInfo=${encodeURIComponent(o.code)}&accountName=${encodeURIComponent(C.ACCOUNT_NAME)}`; }
+function orderWhat(o){ return o.is_full ? 'Trọn bộ sách' : o.items.map(id => { const c = CH.list.find(x=>x.id===id); return c ? label(c) : id; }).join(', '); }
+const ST = { pending:'<span class="tag pend">Chờ xác nhận thanh toán</span>', paid:'<span class="tag own">Đã kích hoạt</span>', cancelled:'<span class="tag cancel">Đã hủy</span>' };
+
+async function viewOrder(id){
+  if (!ME) { location.hash = '#/tai-khoan'; return; }
+  const o = (await api.myOrders()).find(x => String(x.id) === String(id));
+  if (!o) { app.innerHTML = '<div class="msg err">Không tìm thấy đơn hàng.</div>'; return; }
+  app.innerHTML = `<h2>Đơn hàng ${esc(o.code)}</h2> ${ST[o.status]}
+    ${o.status === 'pending' ? `<div class="card qr" style="margin-top:14px"><img src="${qrUrl(o)}" alt="Mã QR chuyển khoản">
+      <div class="kv"><div><b>Nội dung đơn</b>${esc(orderWhat(o))}</div><div><b>Số tiền</b>${fmt(o.amount)}</div>
+      <div><b>Ngân hàng</b>${esc(C.BANK_ID)}</div><div><b>Số tài khoản</b>${esc(C.ACCOUNT_NO)}</div><div><b>Chủ tài khoản</b>${esc(C.ACCOUNT_NAME)}</div>
+      <div><b>Nội dung CK</b><span class="code">${esc(o.code)}</span></div>
+      <div class="msg info">Quét mã QR bằng ứng dụng ngân hàng (số tiền và nội dung đã điền sẵn). Sau khi tác giả nhận được tiền, các chương sẽ được mở trong tài khoản của bạn, thường trong vòng 24 giờ. Vui lòng giữ nguyên nội dung chuyển khoản <b>${esc(o.code)}</b>.</div></div></div>`
+    : o.status === 'paid' ? `<div class="msg ok">Đơn đã được kích hoạt. <a href="#/tai-khoan">Vào thư viện của bạn</a>.</div>` : ''}`;
+}
+
+function viewAccount(){
+  if (!ME) {
+    app.innerHTML = `<div class="grid2">
+      <div class="card"><h2 style="margin-top:0">Đăng nhập</h2>
+        <label>Email</label><input id="le" type="email" autocomplete="email"><label>Mật khẩu</label><input id="lp" type="password" autocomplete="current-password">
+        <div id="lm"></div><button class="btn" id="lb" style="margin-top:12px">Đăng nhập</button> <a href="#" id="forgot" style="font-family:Montserrat;font-size:13px;margin-left:8px">Quên mật khẩu?</a></div>
+      <div class="card"><h2 style="margin-top:0">Tạo tài khoản</h2>
+        <label>Họ và tên</label><input id="rn"><label>Số điện thoại</label><input id="rph" type="tel">
+        <label>Email</label><input id="re" type="email" autocomplete="email"><label>Mật khẩu (ít nhất 8 ký tự)</label><input id="rp" type="password" autocomplete="new-password">
+        <div id="rm"></div><button class="btn amber" id="rb" style="margin-top:12px">Tạo tài khoản</button></div></div>`;
+    const done = async () => { await refresh(); const a = store.get('after_login', null); store.set('after_login', null); if (a) checkout(a.items, a.full); else location.hash = '#/tai-khoan'; route(); };
+    $('#lb').onclick = async () => { try { await api.signIn($('#le').value.trim(), $('#lp').value); await done(); } catch (e) { $('#lm').innerHTML = `<div class="msg err">${esc(e.message === 'Invalid login credentials' ? 'Sai email hoặc mật khẩu' : e.message)}</div>`; } };
+    $('#rb').onclick = async () => { const em=$('#re').value.trim(), pw=$('#rp').value, nm=$('#rn').value.trim();
+      if (!nm || !em || pw.length < 8) { $('#rm').innerHTML = '<div class="msg err">Vui lòng nhập họ tên, email và mật khẩu từ 8 ký tự.</div>'; return; }
+      try { const logged = await api.signUp(em, pw, nm, $('#rph').value.trim()); if (logged) await done(); else $('#rm').innerHTML = '<div class="msg ok">Đã tạo tài khoản. Vui lòng mở email để xác nhận, rồi quay lại đăng nhập.</div>'; }
+      catch (e) { $('#rm').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; } };
+    $('#forgot').onclick = async e => { e.preventDefault(); const em = $('#le').value.trim(); if (!em) { $('#lm').innerHTML = '<div class="msg err">Nhập email trước.</div>'; return; }
+      try { await api.resetPw(em); $('#lm').innerHTML = '<div class="msg ok">Đã gửi email đặt lại mật khẩu.</div>'; } catch (er) { $('#lm').innerHTML = `<div class="msg err">${esc(er.message)}</div>`; } };
+    return;
+  }
+  (async () => {
+    const orders = await api.myOrders();
+    const mine = OWN.has('ALL') ? CH.list : CH.list.filter(c => OWN.has(c.id));
+    app.innerHTML = `<div class="viewer-head"><div><h2 style="margin:0">Tài khoản của bạn</h2><div style="font-family:Montserrat;font-size:13px;color:var(--mute);margin-top:4px">${esc(ME.name)} · ${esc(ME.email)}</div></div>
+      <button class="btn ghost small" id="out">Đăng xuất</button></div>
+      <h2>Thư viện</h2>
+      ${mine.length ? `<div class="list">${mine.map(c=>`<div class="row"><div class="no">${label(c)}</div><div class="t">${esc(c.title)}</div><div class="act"><a class="btn small" href="#/doc/${c.id}">Đọc</a></div></div>`).join('')}</div>`
+        : '<div class="card">Bạn chưa mua chương nào. <a href="#/">Xem mục lục</a>.</div>'}
+      <h2>Đơn hàng</h2>
+      ${orders.length ? `<div class="card"><table><tr><th>Mã đơn</th><th>Nội dung</th><th>Số tiền</th><th>Trạng thái</th></tr>
+        ${orders.map(o=>`<tr><td><a href="#/don/${o.id}">${esc(o.code)}</a></td><td>${esc(orderWhat(o))}</td><td>${fmt(o.amount)}</td><td>${ST[o.status]}</td></tr>`).join('')}</table></div>` : '<div class="card">Chưa có đơn hàng.</div>'}`;
+    $('#out').onclick = async () => { await api.signOut(); await refresh(); location.hash = '#/'; };
+  })();
+}
+
+async function viewAdmin(){
+  if (!ME?.admin) { app.innerHTML = '<div class="msg err">Trang này chỉ dành cho quản trị viên.</div>'; return; }
+  const [orders, profs, ents] = await Promise.all([api.allOrders(), api.profiles(), api.allEnt()]);
+  const P = Object.fromEntries(profs.map(p=>[p.id,p]));
+  const who = id => P[id] ? `${esc(P[id].full_name||'')}<br><span style="color:var(--mute);font-size:12.5px">${esc(P[id].email)} ${esc(P[id].phone||'')}</span>` : esc(id);
+  const pend = orders.filter(o=>o.status==='pending');
+  const revenue = orders.filter(o=>o.status==='paid').reduce((a,o)=>a+o.amount,0);
+  const chName = id => id==='ALL' ? 'Trọn bộ' : (CH.list.find(c=>c.id===id) ? label(CH.list.find(c=>c.id===id)) : id);
+  app.innerHTML = `<h2>Quản trị</h2>
+    <div class="card" style="display:flex;gap:30px;flex-wrap:wrap;font-family:Montserrat"><div><div style="font-size:12px;color:var(--mute)">Đơn chờ xác nhận</div><div style="font-size:24px;font-weight:700">${pend.length}</div></div>
+      <div><div style="font-size:12px;color:var(--mute)">Doanh thu đã xác nhận</div><div style="font-size:24px;font-weight:700">${fmt(revenue)}</div></div>
+      <div><div style="font-size:12px;color:var(--mute)">Tài khoản</div><div style="font-size:24px;font-weight:700">${profs.length}</div></div></div>
+    <h2>Đơn chờ xác nhận thanh toán</h2>
+    <div class="msg info">Đối chiếu sao kê ngân hàng: tìm giao dịch có đúng nội dung chuyển khoản (mã đơn) và đúng số tiền, rồi bấm "Đã nhận tiền". Khách được mở chương ngay sau đó.</div>
+    <div class="card">${pend.length ? `<table><tr><th>Mã đơn</th><th>Khách hàng</th><th>Nội dung</th><th>Số tiền</th><th>Ngày đặt</th><th></th></tr>
+      ${pend.map(o=>`<tr><td><span class="code">${esc(o.code)}</span></td><td>${who(o.user_id)}</td><td>${esc(orderWhat(o))}</td><td>${fmt(o.amount)}</td><td>${new Date(o.created_at).toLocaleString('vi-VN')}</td>
+        <td style="white-space:nowrap"><button class="btn small" data-ok="${o.id}">Đã nhận tiền</button> <button class="btn small red" data-no="${o.id}">Hủy</button></td></tr>`).join('')}</table>` : 'Không có đơn nào đang chờ.'}</div>
+    <h2>Cấp quyền đọc trực tiếp</h2>
+    <div class="card"><div class="msg info" style="margin-top:0">Dùng khi tặng sách hoặc khách trả tiền ngoài website. Người nhận phải tạo tài khoản trên website trước.</div>
+      <div class="grid2"><div><label>Email người nhận</label><input id="ge" type="email"></div>
+      <div><label>Cấp quyền</label><select id="gc"><option value="ALL">Trọn bộ</option>${CH.list.filter(c=>!c.free).map(c=>`<option value="${c.id}">${label(c)}: ${esc(c.title.slice(0,60))}</option>`).join('')}</select></div></div>
+      <div id="gm"></div><button class="btn amber" id="gb" style="margin-top:12px">Cấp quyền</button></div>
+    <h2>Quyền đọc đã cấp</h2>
+    <div class="card">${ents.length ? `<table><tr><th>Khách hàng</th><th>Quyền</th><th>Ngày cấp</th><th></th></tr>
+      ${ents.slice(0,300).map(e=>`<tr><td>${who(e.user_id)}</td><td>${esc(chName(e.chapter_id))}</td><td>${new Date(e.granted_at).toLocaleDateString('vi-VN')}</td><td><button class="btn small ghost" data-rv="${e.user_id}|${e.chapter_id}">Thu hồi</button></td></tr>`).join('')}</table>` : 'Chưa cấp quyền cho ai.'}</div>
+    <h2>Tất cả đơn hàng</h2>
+    <div class="card">${orders.length ? `<table><tr><th>Mã đơn</th><th>Khách hàng</th><th>Nội dung</th><th>Số tiền</th><th>Trạng thái</th></tr>
+      ${orders.slice(0,300).map(o=>`<tr><td>${esc(o.code)}</td><td>${who(o.user_id)}</td><td>${esc(orderWhat(o))}</td><td>${fmt(o.amount)}</td><td>${ST[o.status]}</td></tr>`).join('')}</table>` : 'Chưa có đơn hàng.'}</div>`;
+  app.onclick = async e => {
+    const t = e.target.dataset || {};
+    try {
+      if (t.ok && confirm('Xác nhận đã nhận đủ tiền cho đơn này?')) { await api.confirm(+t.ok); viewAdmin(); }
+      if (t.no && confirm('Hủy đơn này?')) { await api.cancel(+t.no); viewAdmin(); }
+      if (t.rv && confirm('Thu hồi quyền đọc này?')) { const [u,c] = t.rv.split('|'); await api.revoke(u, c); viewAdmin(); }
+    } catch (er) { alert(er.message); }
+  };
+  $('#gb').onclick = async () => { try { await api.grant($('#ge').value.trim(), [$('#gc').value]); $('#gm').innerHTML = '<div class="msg ok">Đã cấp quyền.</div>'; setTimeout(viewAdmin, 900); } catch (er) { $('#gm').innerHTML = `<div class="msg err">${esc(er.message)}</div>`; } };
+}
+
+// ---------------------------------------------------------------- Router
+async function route(){
+  app.onclick = null;
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  try {
+    if (h[0] === 'doc') await viewDoc(h[1]);
+    else if (h[0] === 'gio-hang') viewCart();
+    else if (h[0] === 'tai-khoan') viewAccount();
+    else if (h[0] === 'don') await viewOrder(h[1]);
+    else if (h[0] === 'quan-tri') await viewAdmin();
+    else viewHome();
+  } catch (e) { app.innerHTML = `<div class="msg err">Có lỗi: ${esc(e.message)}</div>`; }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+api.onChange(async () => { await refresh(); });
+refresh().then(route).catch(e => { app.innerHTML = `<div class="msg err">Không kết nối được máy chủ: ${esc(e.message)}</div>`; });
+})();
+</script>
+</body>
+</html>

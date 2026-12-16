@@ -12,6 +12,9 @@ window.SITE_CONFIG = {
   ACCOUNT_NO: "0071004551512",
   ACCOUNT_NAME: "NGUYEN PHUONG NAM",
 
+  // Đăng nhập bằng Google: chỉ bật (true) sau khi đã bật Google trong Supabase > Authentication > Sign In / Providers.
+  GOOGLE_LOGIN: false,
+
   // Liên hệ hỗ trợ khách hàng
   CONTACT_ZALO: "0919226505",            // ví dụ "0901234567"
   CONTACT_EMAIL: "namnp211083@gmail.com",           // ví dụ "email@gmail.com"

@@ -184,6 +184,11 @@ drop policy if exists entitlements_read on public.entitlements;
 create policy entitlements_read on public.entitlements for select using (user_id = auth.uid() or public.is_admin());
 -- Không có policy insert/update/delete: mọi thay đổi đi qua các hàm ở trên.
 
+grant usage on schema public to anon, authenticated;
+grant select on public.chapters, public.settings to anon, authenticated;
+grant select on public.profiles, public.orders, public.entitlements to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.has_access(text) to anon, authenticated;
 grant execute on function public.create_order(text[], boolean) to authenticated;
 grant execute on function public.confirm_order(bigint) to authenticated;
 grant execute on function public.cancel_order(bigint) to authenticated;

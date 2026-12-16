@@ -9,12 +9,12 @@ window.SITE_CONFIG = {
   // Tài khoản nhận chuyển khoản (dùng để tạo mã VietQR).
   // BANK_ID là mã ngân hàng theo VietQR, ví dụ: VCB, TCB, ACB, MB, BIDV, ICB (VietinBank), VPB, TPB...
   BANK_ID: "VCB",
-  ACCOUNT_NO: "0000000000",
+  ACCOUNT_NO: "0071004551512",
   ACCOUNT_NAME: "NGUYEN PHUONG NAM",
 
   // Liên hệ hỗ trợ khách hàng
-  CONTACT_ZALO: "",            // ví dụ "0901234567"
-  CONTACT_EMAIL: "",           // ví dụ "email@gmail.com"
+  CONTACT_ZALO: "0919226505",            // ví dụ "0901234567"
+  CONTACT_EMAIL: "namnp211083@gmail.com",           // ví dụ "email@gmail.com"
 
   // Giá hiển thị ở CHẾ ĐỘ THỬ. Khi dùng Supabase, giá lấy từ bảng chapters và settings.
   DEMO_CHAPTER_PRICE: 25000,

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khóa học AI cho người đi làm – Thầy Nam</title>
+<meta name="claude:search" content="Trang tuyển sinh khóa học AI ứng dụng cho người đi làm của thầy Nguyễn Phương Nam. Người xem lướt qua nội dung khóa học, xem ảnh chụp 18 website thầy đã tự làm bằng AI, rồi điền form đăng ký với họ tên, số điện thoại, email và chủ đề muốn học. Giao diện trắng, chữ có chân, điểm nhấn đỏ và xanh đậm, giống một landing page tuyển sinh.">
+<meta name="description" content="Khóa học AI thực chiến cho người đi làm cùng thầy Nguyễn Phương Nam (UEH): dùng AI làm báo cáo, tự động hóa công việc, tự dựng website. Xem 18 sản phẩm thật và đăng ký tư vấn.">
+<meta property="og:title" content="Khóa học AI cho người đi làm – Thầy Nam">
+<meta property="og:description" content="Học AI để làm được việc thật: báo cáo, tự động hóa, website, chatbot. Xem 18 website thầy Nam đã tự làm.">
+<meta property="og:image" content="img/thaynam.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--soft:light-dark(#f4f6f9,#171b22);--ink:light-dark(#10131a,#eef1f5);--mute:light-dark(#4a5363,#a7b0bd);--line:light-dark(#e2e6ec,#272d37);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--deep:light-dark(#0b4f8a,#12304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px)}
+a{color:var(--blue)}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{padding:clamp(64px,9vw,110px) 0}
+.lead{color:var(--mute);font-size:18px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;line-height:1.2}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;margin-left:22px}
+nav .btn{min-height:42px;padding:0 16px}
+@media(max-width:860px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/avatar.jpg" alt="Thầy Nguyễn Phương Nam"><span>Thầy Nam<small>AI cho người đi làm</small></span></a>
+  <div class="links"><a href="#hoc-gi">Học gì</a><a href="#san-pham">18 sản phẩm</a><a href="#giang-vien">Giảng viên</a><a href="#lo-trinh">Lộ trình</a></div>
+  <a class="btn red" href="#dang-ky">Đăng ký</a>
+</div></nav>
+
+<style>
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,90px);background:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero .lead{margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.figs{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,38px);margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.figs b{display:block;font-family:Literata,serif;font-size:clamp(30px,3.4vw,40px);line-height:1;color:var(--blue)}
+.figs span{font-size:14px;color:var(--mute)}
+.stage{position:relative;aspect-ratio:1/1.02}
+.shot{position:absolute;border-radius:12px;overflow:hidden;background:var(--soft);box-shadow:0 24px 60px -20px rgba(10,20,40,.35),0 0 0 1px var(--line)}
+.shot::before{content:"";display:block;height:22px;background:light-dark(#eceff3,#232833) radial-gradient(circle at 12px 11px,#e05a4f 4px,transparent 5px),light-dark(#eceff3,#232833) radial-gradient(circle at 26px 11px,#e7b13c 4px,transparent 5px);background-blend-mode:normal}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.s1{width:78%;top:0;right:0}.s2{width:62%;top:38%;left:0}.s3{width:56%;bottom:0;right:4%}
+.badge{position:absolute;left:4%;top:6%;display:flex;align-items:center;gap:12px;background:var(--bg);padding:10px 16px 10px 10px;border-radius:999px;box-shadow:0 14px 40px -12px rgba(10,20,40,.35),0 0 0 1px var(--line);font-size:14px;line-height:1.3}
+.badge img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.badge b{display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/.9}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Học AI để <em>làm được việc thật</em>, không chỉ để biết</h1>
+    <p class="lead">Khóa học dành cho người đi làm muốn dùng AI viết báo cáo, xử lý dữ liệu, tự động hóa việc lặp lại và tự dựng website, chatbot cho công việc của mình. Mọi bài học đều xuất phát từ những sản phẩm thầy Nam đã tự làm và đang chạy thật.</p>
+    <div class="ctas"><a class="btn red" href="#dang-ky">Đăng ký nhận tư vấn</a><a class="btn ghost" href="#san-pham">Xem 18 sản phẩm thật</a></div>
+    <div class="figs">
+      <div><b>18</b><span>website đã tự làm bằng AI</span></div>
+      <div><b>17+</b><span>năm giảng dạy đại học</span></div>
+      <div><b>23</b><span>bài báo & báo cáo khoa học</span></div>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="shot s1"><img src="img/thaynam.jpg" alt=""></div>
+    <div class="shot s2"><img src="img/akari.jpg" alt=""></div>
+    <div class="shot s3"><img src="img/genai.jpg" alt=""></div>
+    <div class="badge"><img src="img/avatar.jpg" alt=""><span><b>Thầy Nguyễn Phương Nam</b>Giảng viên Khoa Quản trị, UEH</span></div>
+  </div>
+</div></header>
+
+<style>
+#hoc-gi{background:var(--soft)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:44px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:2px;background:var(--line);border-radius:16px;overflow:hidden}
+.mod{background:var(--bg);padding:28px 28px 30px}
+.mod i{font-style:normal;font-family:Literata,serif;font-size:15px;color:var(--red);font-weight:600}
+.mod h3{font-size:23px;margin:8px 0 10px}
+.mod p{margin:0;color:var(--mute);font-size:15.5px}
+.mod .ex{margin-top:14px;font-size:14px;color:var(--blue);font-weight:500}
+</style>
+<section id="hoc-gi"><div class="wrap">
+  <div class="head"><h2>Sáu chủ đề, mỗi chủ đề ra một sản phẩm dùng được ngay</h2><p class="lead">Không học lý thuyết suông. Mỗi buổi kết thúc bằng một thứ học viên mang về công ty dùng luôn: một mẫu prompt, một bảng tính tự động, một trang web hay một chatbot.</p></div>
+  <div class="mods" id="mods"></div>
+</div></section>
+
+<style>
+#san-pham .bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 20px 40px -18px rgba(10,20,40,.3)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--soft);border-bottom:1px solid var(--line)}
+.card div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card small{color:var(--red);font-weight:600;font-size:13px}
+.card h3{font-size:19px;font-weight:600}
+.card p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
+.card span{font-size:13.5px;color:var(--blue);font-weight:500;overflow-wrap:anywhere}
+</style>
+<section id="san-pham"><div class="wrap">
+  <div class="head"><h2>18 website thầy Nam tự làm cùng AI</h2><p class="lead">Từ cổng học thuật, sàn bán sách, website phòng trọ đến trò chơi cho con. Đây là minh chứng trực tiếp cho những gì học viên sẽ được hướng dẫn làm. Bấm vào để xem bản đang chạy.</p></div>
+  <div class="bar" role="group" aria-label="Lọc sản phẩm" id="bar"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#giang-vien{background:var(--deep);color:#fff}
+#giang-vien .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:center}
+#giang-vien img.p{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+#giang-vien .lead{color:#d6e4f2}
+.cred{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 32px}
+.cred li{padding-left:18px;border-left:2px solid #ff6b73;font-size:15.5px;color:#eaf1f8}
+.cred b{display:block;color:#fff}
+@media(max-width:760px){#giang-vien .wrap{grid-template-columns:minmax(0,1fr)}#giang-vien img.p{max-width:360px}}
+</style>
+<section id="giang-vien"><div class="wrap">
+  <img class="p" src="img/avatar.jpg" alt="Chân dung thầy Nguyễn Phương Nam">
+  <div>
+    <h2>Người dạy là người đang làm</h2>
+    <p class="lead" style="margin-top:18px">Thầy Nguyễn Phương Nam giảng dạy tại Khoa Quản trị, Trường Kinh doanh, Đại học Kinh tế TP.HCM (UEH) từ năm 2009, với thế mạnh về phương pháp nghiên cứu, phân tích dữ liệu, chuyển đổi số và ứng dụng AI trong kinh doanh và giáo dục. Thầy vừa dạy, vừa làm kinh doanh, vừa tự xây công cụ AI cho chính công việc hằng ngày của mình.</p>
+    <ul class="cred">
+      <li><b>Hơn 17 năm giảng dạy đại học</b>Tại 11 cơ sở giáo dục, gồm UEH, HUTECH và Vinschool</li>
+      <li><b>Tiến sĩ Quản trị kinh doanh</b>Bulacan State University, Philippines (2015)</li>
+      <li><b>Thạc sĩ Quản trị kinh doanh</b>Cử nhân Tin học quản lý, Đại học Kinh tế TP.HCM</li>
+      <li><b>23 bài báo & báo cáo khoa học</b>Hướng nghiên cứu: AI tạo sinh, chuyển đổi số, ESG</li>
+      <li><b>Viện phó Viện Đào tạo Song Hành</b>Chánh Văn phòng Viện Nghiên cứu Khởi nghiệp</li>
+      <li><b>Trưởng phòng kinh doanh</b>Sàn bất động sản Sao Việt, tập đoàn Bcons</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;counter-reset:s}
+.step{position:relative;padding:26px 24px;border-radius:14px;background:var(--soft)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-family:Literata,serif;font-weight:700;font-size:19px;margin-bottom:16px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section id="lo-trinh"><div class="wrap">
+  <div class="head"><h2>Từ đăng ký đến sản phẩm đầu tiên</h2><p class="lead">Lớp nhỏ, học theo công việc thật của từng người. Lịch học và hình thức được xếp theo nhu cầu bạn điền ở form bên dưới.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Điền form</h3><p>Cho thầy biết bạn làm nghề gì và muốn dùng AI vào việc nào.</p></div>
+    <div class="step"><h3>Thầy liên hệ tư vấn</h3><p>Qua điện thoại hoặc Zalo, để chọn chủ đề và mức độ phù hợp.</p></div>
+    <div class="step"><h3>Xếp lớp</h3><p>Học trực tuyến, trực tiếp tại TP.HCM hoặc kết hợp, buổi tối hay cuối tuần.</p></div>
+    <div class="step"><h3>Làm sản phẩm thật</h3><p>Mỗi học viên ra về với công cụ AI dùng được cho chính công việc của mình.</p></div>
+  </div>
+</div></section>
+
+<style>
+#dang-ky{background:var(--soft)}
+#dang-ky .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){#dang-ky .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact{margin-top:28px;display:grid;gap:12px;font-size:15.5px}
+.contact b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+form{background:var(--bg);border-radius:18px;padding:clamp(22px,3.5vw,36px);box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(10,20,40,.25)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+label,legend{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+label .req{color:var(--red)}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+textarea{min-height:96px;resize:vertical}
+.f{margin-bottom:18px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-weight:500;cursor:pointer}
+.opts input{width:18px;height:18px;min-height:0;accent-color:var(--red)}
+.opts label:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.agree input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--red)}
+.hp{position:absolute;left:-9999px}
+#msg{margin:16px 0 0;font-weight:500;font-size:15px}
+#msg.ok{color:light-dark(#11703a,#5ed08b)}#msg.err{color:var(--red)}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+</style>
+<section id="dang-ky"><div class="wrap">
+  <div>
+    <h2>Đăng ký học</h2>
+    <p class="lead" style="margin-top:18px">Điền vài thông tin để thầy Nam hiểu nhu cầu của bạn. Thầy sẽ liên hệ lại trong vòng 1–2 ngày làm việc để tư vấn lớp phù hợp. Đăng ký tư vấn không mất phí.</p>
+    <div class="contact">
+      <div><b>Zalo / Điện thoại</b>0919 226 505</div>
+      <div><b>Email</b><a href="mailto:namnp@ueh.edu.vn">namnp@ueh.edu.vn</a></div>
+      <div><b>Website</b><a href="https://thaynam.top">thaynam.top</a></div>
+    </div>
+  </div>
+  <form id="form" novalidate>
+    <div class="row">
+      <div class="f"><label for="name">Họ và tên <span class="req">*</span></label><input id="name" name="Họ tên" autocomplete="name" required></div>
+      <div class="f"><label for="phone">Số điện thoại / Zalo <span class="req">*</span></label><input id="phone" name="Điện thoại" type="tel" inputmode="tel" autocomplete="tel" required></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="email">Email <span class="req">*</span></label><input id="email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="job">Công việc hiện tại</label><input id="job" name="Công việc" placeholder="VD: kế toán, nhân sự, giáo viên"></div>
+    </div>
+    <fieldset><legend>Bạn muốn học chủ đề nào?</legend><div class="opts" id="topics"></div></fieldset>
+    <div class="row">
+      <div class="f"><label for="mode">Hình thức học</label><select id="mode" name="Hình thức"><option>Trực tuyến</option><option>Trực tiếp tại TP.HCM</option><option>Kết hợp</option></select></div>
+      <div class="f"><label for="time">Thời gian thuận tiện</label><select id="time" name="Thời gian"><option>Buổi tối trong tuần</option><option>Cuối tuần</option><option>Linh hoạt</option></select></div>
+    </div>
+    <div class="f"><label for="level">Bạn đã dùng AI đến mức nào?</label><select id="level" name="Mức độ"><option>Chưa dùng bao giờ</option><option>Có dùng ChatGPT/Claude để hỏi đáp</option><option>Dùng thường xuyên trong công việc</option><option>Đã tự làm công cụ bằng AI</option></select></div>
+    <div class="f"><label for="note">Bạn muốn AI giúp mình việc gì?</label><textarea id="note" name="Mong muốn" placeholder="VD: tự động tổng hợp báo cáo tuần, làm website giới thiệu cửa hàng…"></textarea></div>
+    <input class="hp" id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="f"><label class="agree"><input type="checkbox" id="agree" required>Tôi đồng ý để thầy Nam dùng thông tin này để liên hệ tư vấn khóa học.</label></div>
+    <button class="btn red" id="send" type="submit">Gửi đăng ký</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<style>
+footer{padding:36px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Thầy Nguyễn Phương Nam · Khóa học AI cho người đi làm</span>
+  <span><a href="https://thaynam.top">thaynam.top</a> · <a href="https://www.facebook.com/profile.php?id=61597025995777">Cộng đồng học viên thầy Nam</a></span>
+</div></footer>
+
+<script>
+{
+const TO = "namnp211083@gmail.com";
+const G = "https://namnp-tech.github.io/";
+const mods = [
+  ["AI tạo sinh từ gốc", "Hiểu AI làm được gì, không làm được gì, và cách viết prompt để nhận kết quả đúng ý ngay lần đầu.", "Ra về: bộ prompt mẫu cho công việc của bạn"],
+  ["AI cho văn phòng", "Soạn email, biên bản, báo cáo, slide; tóm tắt tài liệu dài; xử lý bảng tính bằng câu lệnh tiếng Việt.", "Ra về: quy trình làm báo cáo tuần trong 15 phút"],
+  ["Tự dựng website không cần biết code", "Mô tả ý tưởng cho AI, nhận website hoàn chỉnh, đưa lên mạng miễn phí bằng GitHub, gắn form thu thập khách hàng.", "Ra về: website của riêng bạn, như trang bạn đang xem"],
+  ["Tự động hóa việc lặp lại", "Kết nối Google Sheets, Gmail, Apps Script để AI tự nhắc việc, tự ghi dữ liệu, tự gửi thông báo.", "Ra về: một luồng tự động chạy hằng ngày"],
+  ["AI cho marketing & bán hàng", "Viết nội dung fanpage, kịch bản video, chăm sóc khách hàng và chatbot trả lời tự động.", "Ra về: lịch nội dung một tháng và chatbot mẫu"],
+  ["AI cho phân tích dữ liệu & nghiên cứu", "Làm sạch dữ liệu, chạy thống kê, vẽ biểu đồ và viết nhận định từ số liệu, có kiểm chứng nguồn.", "Ra về: báo cáo phân tích từ dữ liệu thật của bạn"]
+];
+const cats = ["Tất cả", "Giảng dạy & học thuật", "Sách & kinh doanh", "Gia đình & giải trí"];
+const sites = [
+  ["thaynam", "Website cá nhân & Cổng học thuật", 1, "Trang chủ thầy Nam: môn học, kho tài liệu, NCKH và trợ lý AI hỏi đáp cho sinh viên.", "https://thaynam.top"],
+  ["hskh", "Hồ sơ khoa học", 1, "Hồ sơ học thuật trực tuyến: quá trình đào tạo, công tác, công trình và văn bằng.", G+"web/ho-so-khoa-hoc/"],
+  ["skueh", "Cổng Sức khỏe Người học UEH", 1, "Cổng thông tin sức khỏe cho sinh viên, có chatbot AI tư vấn do bác sĩ phụ trách chuyên môn.", G+"web/suc-khoe-ueh/"],
+  ["research", "Chiến lược Marketing cho Nhà quản trị", 1, "Lộ trình 9 buổi học với tài liệu, bài tập và tra cứu theo chủ đề cho học viên cao học.", G+"research/"],
+  ["review", "Tiếng nói học viên", 1, "Trang thu thập và hiển thị cảm nhận của học viên sau từng buổi học.", G+"review-chien-luoc-marketing/"],
+  ["hls", "Minh chứng học liệu số – UEH", 1, "Trang lưu trữ minh chứng học liệu số của môn học, có đăng nhập bảo vệ.", G+"hls-chien-luoc-marketing/"],
+  ["genai", "Nền tảng AI tạo sinh", 1, "Hệ thống học trực tuyến (LMS) khóa AI tạo sinh: bài giảng, luận văn, trắc nghiệm.", G+"genai-foundations-lms/"],
+  ["ktvm", "Ôn thi Kinh tế vi mô 11", 1, "Website trắc nghiệm cho học sinh lớp 11, chấm điểm và giải thích từng đáp án.", G+"kinh-te-vi-mo-11/"],
+  ["akari", "Sách điện tử Akari City", 2, "Sàn bán sách theo chương: đọc thử, mua lẻ hoặc trọn bộ, thanh toán VietQR.", G+"web/sach-akari/"],
+  ["akaribot", "Hỏi đáp cư dân Akari City", 2, "Chatbot trả lời thắc mắc của cư dân về quản trị chung cư.", G+"web/akari-chatbot/"],
+  ["dkt", "Đồng Kiến Tạo", 2, "Cửa hàng sách \u201cViết luận văn thạc sĩ từ A đến Z\u201d, có mã QR thanh toán và trang quản trị.", G+"dong-kien-tao/"],
+  ["phongtro", "Phòng trọ 18 Hồ Bá Kiện", 2, "Website cho thuê phòng: hình ảnh, giá, form đăng ký ghi thẳng vào Google Sheets.", G+"phongtro-18-ho-ba-kien/"],
+  ["troly", "Trợ lý công việc", 2, "Trợ lý cá nhân sắp xếp việc chung, thư từ, giảng dạy, nghiên cứu và kế hoạch.", G+"tro-ly-cong-viec/"],
+  ["cocatube", "CocaTube", 3, "Kho video chọn lọc cho con, giao diện giống YouTube, an toàn và gọn gàng.", G+"cocatube/"],
+  ["hieucoca", "Bố Mẹ Có Hiểu Coca Không?", 3, "Trò chơi trắc nghiệm vui để bố mẹ thử xem mình hiểu con đến đâu.", G+"hieu-coca/"],
+  ["tiengtrung", "Tiếng Trung Bài 6", 3, "Bài ôn tập tiếng Trung tương tác cho con: 他长什么样？", G+"tieng-trung-bai-6/"],
+  ["azzurri", "Fan cứng Azzurri", 3, "Trắc nghiệm 20 câu về đội tuyển bóng đá Italia, có xếp hạng danh hiệu.", G+"fan-cung-azzurri/"],
+  ["music", "My Music", 3, "Trình phát nhạc cá nhân với danh sách bài hát yêu thích.", G+"my-music/"]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+$("mods").innerHTML = mods.map((m, i) => `<div class="mod"><i>Chủ đề ${i + 1}</i><h3>${m[0]}</h3><p>${m[1]}</p><div class="ex">${m[2]}</div></div>`).join("");
+$("topics").innerHTML = mods.map((m, i) => `<label><input type="checkbox" id="t${i}" value="${esc(m[0])}">${m[0]}</label>`).join("");
+
+let cur = 0;
+const draw = () => {
+  $("bar").innerHTML = cats.map((c, i) => `<button class="chip" type="button" data-c="${i}" aria-pressed="${i === cur}">${c} (${i ? sites.filter(s => s[2] === i).length : sites.length})</button>`).join("");
+  $("grid").innerHTML = sites.filter(s => !cur || s[2] === cur).map(s => `<a class="card" href="${s[4]}" target="_blank" rel="noopener"><img src="img/${s[0]}.jpg" alt="Ảnh chụp website ${esc(s[1])}" loading="lazy"><div><small>${cats[s[2]]}</small><h3>${esc(s[1])}</h3><p>${esc(s[3])}</p><span>${s[4].replace("https://", "")}</span></div></a>`).join("");
+};
+$("bar").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { cur = +b.dataset.c; draw(); } });
+draw();
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("msg"), btn = $("send");
+  msg.className = ""; msg.textContent = "";
+  const name = $("name").value.trim(), phone = $("phone").value.trim(), email = $("email").value.trim();
+  if (!name || !phone || !email) { msg.className = "err"; msg.textContent = "Vui lòng điền họ tên, số điện thoại và email."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "err"; msg.textContent = "Email chưa đúng định dạng."; $("email").focus(); return; }
+  if (!/^[0-9+\s.()-]{8,15}$/.test(phone)) { msg.className = "err"; msg.textContent = "Số điện thoại chưa đúng."; $("phone").focus(); return; }
+  if (!$("agree").checked) { msg.className = "err"; msg.textContent = "Vui lòng đánh dấu đồng ý để thầy liên hệ."; return; }
+  const topics = mods.map((m, i) => $("t" + i).checked ? m[0] : "").filter(Boolean).join("; ") || "Chưa chọn";
+  const data = {
+    "Họ tên": name, "Điện thoại": phone, "Email": email, "Công việc": $("job").value.trim(),
+    "Chủ đề muốn học": topics, "Hình thức": $("mode").value, "Thời gian": $("time").value,
+    "Mức độ dùng AI": $("level").value, "Mong muốn": $("note").value.trim(),
+    _subject: "Đăng ký khóa AI cho người đi làm: " + name, _template: "table", _captcha: "false",
+    _replyto: email, _honey: $("hp").value
+  };
+  btn.disabled = true; btn.textContent = "Đang gửi…";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + TO, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) === "false") throw new Error(j.message || "Lỗi máy chủ");
+    msg.className = "ok"; msg.textContent = "Cảm ơn " + name + "! Thầy Nam đã nhận đăng ký và sẽ liên hệ bạn sớm.";
+    $("form").reset();
+  } catch (err) {
+    msg.className = "err"; msg.textContent = "Chưa gửi được đăng ký. Bạn vui lòng thử lại, hoặc nhắn Zalo 0919 226 505.";
+  } finally { btn.disabled = false; btn.textContent = "Gửi đăng ký"; }
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

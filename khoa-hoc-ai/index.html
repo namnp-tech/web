@@ -44,7 +44,7 @@ nav .btn{min-height:42px;padding:0 16px}
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/avatar.jpg" alt="Thầy Nguyễn Phương Nam"><span>Thầy Nam<small>AI cho người đi làm</small></span></a>
-  <div class="links"><a href="#hoc-gi">Học gì</a><a href="#san-pham">18 sản phẩm</a><a href="#giang-vien">Giảng viên</a><a href="#lo-trinh">Lộ trình</a></div>
+  <div class="links"><a href="#hoc-gi">Học gì</a><a href="#san-pham">18 sản phẩm</a><a href="#giang-vien">Giảng viên</a><a href="#lo-trinh">Lộ trình</a><a href="#hoc-phi">Học phí</a></div>
   <a class="btn red" href="#dang-ky">Đăng ký</a>
 </div></nav>
 
@@ -166,6 +166,28 @@ nav .btn{min-height:42px;padding:0 16px}
 </div></section>
 
 <style>
+#hoc-phi .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:30px 28px;border-radius:18px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.plan.hot{box-shadow:0 0 0 2px var(--red),0 30px 60px -30px rgba(193,18,31,.35)}
+.plan .tag{align-self:flex-start;font-size:13px;font-weight:600;color:#fff;background:var(--red);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.plan h3{font-size:25px}
+.plan .who{color:var(--mute);font-size:15px;margin:6px 0 18px}
+.plan .price{font-family:Literata,Georgia,serif;font-size:clamp(34px,4vw,44px);font-weight:600;line-height:1;color:var(--blue)}
+.plan .price small{font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:500;color:var(--mute)}
+.plan .meta{font-size:14px;color:var(--mute);margin:8px 0 20px}
+.plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;flex:1}
+.plan li{position:relative;padding-left:26px;font-size:15.5px}
+.plan li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+.plan .btn{justify-content:center}
+.note{margin:26px 0 0;font-size:14.5px;color:var(--mute)}
+</style>
+<section id="hoc-phi"><div class="wrap">
+  <div class="head"><h2>Học phí</h2><p class="lead">Chọn gói phù hợp với nhu cầu của bạn. Học phí đã gồm tài liệu, các mẫu prompt và hỗ trợ qua nhóm Zalo trong suốt khóa học.</p></div>
+  <div class="plans" id="plans"></div>
+  <p class="note">Học phí có thể chuyển khoản một lần hoặc chia hai đợt. Doanh nghiệp đăng ký từ 5 người trở lên, vui lòng liên hệ để nhận báo giá riêng.</p>
+</div></section>
+
+<style>
 #dang-ky{background:var(--soft)}
 #dang-ky .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
 @media(max-width:860px){#dang-ky .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -210,6 +232,7 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
       <div class="f"><label for="email">Email <span class="req">*</span></label><input id="email" name="Email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="job">Công việc hiện tại</label><input id="job" name="Công việc" placeholder="VD: kế toán, nhân sự, giáo viên"></div>
     </div>
+    <div class="f"><label for="plan">Gói học quan tâm</label><select id="plan" name="Gói học"></select></div>
     <fieldset><legend>Bạn muốn học chủ đề nào?</legend><div class="opts" id="topics"></div></fieldset>
     <div class="row">
       <div class="f"><label for="mode">Hình thức học</label><select id="mode" name="Hình thức"><option>Trực tuyến</option><option>Trực tiếp tại TP.HCM</option><option>Kết hợp</option></select></div>
@@ -272,6 +295,15 @@ const $ = id => document.getElementById(id);
 $("mods").innerHTML = mods.map((m, i) => `<div class="mod"><i>Chủ đề ${i + 1}</i><h3>${m[0]}</h3><p>${m[1]}</p><div class="ex">${m[2]}</div></div>`).join("");
 $("topics").innerHTML = mods.map((m, i) => `<label><input type="checkbox" id="t${i}" value="${esc(m[0])}">${m[0]}</label>`).join("");
 
+const plans = [
+  ["Khởi động", "Người mới bắt đầu dùng AI cho việc văn phòng", "1.990.000", "đ", "4 buổi · 8 giờ học", ["Chủ đề 1: AI tạo sinh từ gốc", "Chủ đề 2: AI cho văn phòng", "Bộ prompt mẫu theo nghề", "Hỗ trợ qua nhóm Zalo 1 tháng"]],
+  ["Thực chiến", "Người đi làm muốn tự làm công cụ AI cho công việc", "4.990.000", "đ", "12 buổi · 24 giờ học", ["Trọn 6 chủ đề của khóa học", "Tự làm website riêng và đưa lên mạng", "Một luồng tự động hóa chạy hằng ngày", "Góp ý 1–1 cho dự án cá nhân", "Hỗ trợ qua nhóm Zalo 3 tháng"], 1],
+  ["Doanh nghiệp", "Đào tạo nội bộ cho phòng ban, công ty", "Liên hệ", "", "Lịch học và nội dung theo yêu cầu", ["Khảo sát quy trình trước khi dạy", "Bài tập trên dữ liệu thật của công ty", "Học trực tiếp tại doanh nghiệp hoặc trực tuyến", "Tư vấn triển khai sau khóa học"]]
+];
+$("plans").innerHTML = plans.map((p, i) => `<div class="plan${p[6] ? " hot" : ""}">${p[6] ? '<span class="tag">Nên chọn</span>' : ""}<h3>Gói ${p[0]}</h3><p class="who">${p[1]}</p><div class="price">${p[2]}${p[3] ? ` <small>${p[3]} / học viên</small>` : ""}</div><div class="meta">${p[4]}</div><ul>${p[5].map(x => `<li>${x}</li>`).join("")}</ul><a class="btn ${p[6] ? "red" : "ghost"}" href="#dang-ky" data-p="${i}">Chọn gói này</a></div>`).join("");
+$("plan").innerHTML = plans.map(p => `<option>Gói ${p[0]}</option>`).join("") + "<option>Chưa chắc, cần tư vấn</option>";
+$("plans").addEventListener("click", e => { const a = e.target.closest("[data-p]"); if (a) $("plan").selectedIndex = +a.dataset.p; });
+
 let cur = 0;
 const draw = () => {
   $("bar").innerHTML = cats.map((c, i) => `<button class="chip" type="button" data-c="${i}" aria-pressed="${i === cur}">${c} (${i ? sites.filter(s => s[2] === i).length : sites.length})</button>`).join("");
@@ -292,7 +324,7 @@ $("form").addEventListener("submit", async e => {
   const topics = mods.map((m, i) => $("t" + i).checked ? m[0] : "").filter(Boolean).join("; ") || "Chưa chọn";
   const data = {
     "Họ tên": name, "Điện thoại": phone, "Email": email, "Công việc": $("job").value.trim(),
-    "Chủ đề muốn học": topics, "Hình thức": $("mode").value, "Thời gian": $("time").value,
+    "Chủ đề muốn học": topics, "Gói học": $("plan").value, "Hình thức": $("mode").value, "Thời gian": $("time").value,
     "Mức độ dùng AI": $("level").value, "Mong muốn": $("note").value.trim(),
     _subject: "Đăng ký khóa AI cho người đi làm: " + name, _template: "table", _captcha: "false",
     _replyto: email, _honey: $("hp").value

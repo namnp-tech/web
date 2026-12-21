@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đuổi hình bắt chữ – Trí tuệ cảm xúc</title>
+<meta name="claude:search" content="Trò chơi Đuổi hình bắt chữ 20 câu ôn tập kỹ năng Trí tuệ cảm xúc (EI): nhìn hình gợi ý, chọn ô chữ để ghép đáp án. Có đồng hồ đếm ngược, gợi ý mở chữ, chơi cá nhân hoặc hai đội luân phiên, giải thích sau mỗi câu. Giao diện kiểu gameshow truyền hình nền xanh đậm, chữ vàng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f4c4a,#082a29);--panel:light-dark(#0b3a39,#051d1c);--ink:#fdf6e3;--gold:#ffc93c;--coral:#ff6b4a;--mint:#7be0b4;--tile:#fff4d6;--tink:#1d1a14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0;color:var(--gold);font-weight:800}
+.sub{opacity:.8;margin:2px 0 0}
+.scores{display:flex;gap:10px;flex-wrap:wrap}
+.sc{background:var(--panel);border-radius:14px;padding:6px 16px;text-align:center;border:2px solid transparent}
+.sc.on{border-color:var(--gold)}
+.sc b{display:block;font-size:28px;line-height:1.1;color:var(--gold)}
+.sc span{font-size:14px;opacity:.85}
+</style>
+<div class="wrap">
+<header>
+  <div><h1>Đuổi hình bắt chữ</h1><p class="sub">Chủ đề: Kỹ năng Trí tuệ cảm xúc · 20 câu</p></div>
+  <div class="scores" id="scores"></div>
+</header>
+
+<style>
+.stage{margin-top:16px;background:var(--panel);border-radius:24px;padding:clamp(14px,3vw,28px);box-shadow:0 0 0 6px #ffc93c22,inset 0 0 60px #0006}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qn{font-weight:800;font-size:20px}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ffffff22}
+.dots i.ok{background:var(--mint)}.dots i.no{background:var(--coral)}.dots i.cur{background:var(--gold)}
+.timer{font-weight:800;font-size:24px;color:var(--gold);min-width:64px;text-align:right}
+.timer.low{color:var(--coral)}
+.tbar{height:8px;background:#ffffff1a;border-radius:8px;margin:8px 0 14px;overflow:hidden}
+.tbar div{height:100%;background:var(--gold);transition:width 1s linear}
+.pic{background:radial-gradient(circle at 50% 40%,#fff8e6,#ffe6a8);border-radius:20px;min-height:clamp(170px,30vh,280px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(6px,2vw,20px);padding:16px;font-size:clamp(52px,11vw,110px);line-height:1;color:#3a2c10}
+.pic .tx{font-size:clamp(26px,5vw,48px);font-weight:800;color:#b3381f}
+.hint{text-align:center;margin:12px 0 4px;font-size:18px}
+.hint em{color:var(--gold);font-style:normal}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px;margin:14px 0}
+.word{display:flex;gap:6px}
+.slot{width:clamp(38px,7vw,54px);height:clamp(44px,8vw,60px);border-radius:10px;background:#ffffff14;border:2px dashed #ffffff55;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,4vw,32px);font-weight:800;padding:0;color:var(--ink)}
+.slot.f{background:var(--tile);color:var(--tink);border:2px solid var(--tile)}
+.slot.lk{background:var(--gold);border-color:var(--gold);color:var(--tink)}
+.slots.ok .slot{background:var(--mint);border-color:var(--mint);color:var(--tink)}
+.slots.bad{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:0 auto}
+.tile{width:clamp(42px,8vw,56px);background:var(--tile);color:var(--tink);font-size:clamp(22px,4vw,30px);font-weight:800;box-shadow:0 4px 0 #c9a24a}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 #c9a24a}
+.tile.used{visibility:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.acts button{padding:6px 18px;font-weight:700;background:#ffffff1f;color:var(--ink)}
+.acts .pri{background:var(--gold);color:var(--tink)}
+.acts .warn{background:var(--coral);color:#fff}
+.msg{text-align:center;min-height:28px;margin-top:10px;font-weight:700}
+.exp{margin-top:14px;background:#fdf6e3;color:#1d1a14;border-radius:16px;padding:14px 18px;display:none}
+.exp.show{display:block}
+.exp h3{margin:0 0 4px;font-size:22px;color:#0f4c4a}
+.exp p{margin:0}
+</style>
+<section class="stage" id="game">
+  <div class="bar">
+    <div class="qn" id="qn">Câu 1/20</div>
+    <div class="dots" id="dots"></div>
+    <div class="timer" id="timer">45</div>
+  </div>
+  <div class="tbar"><div id="tfill" style="width:100%"></div></div>
+  <div class="pic" id="pic"></div>
+  <p class="hint" id="hint"></p>
+  <div class="slots" id="slots"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="msg" id="msg"></div>
+  <div class="exp" id="exp"><h3 id="expA"></h3><p id="expT"></p></div>
+  <div class="acts" id="acts">
+    <button id="bHint">Gợi ý 1 chữ (−20)</button>
+    <button id="bClear">Xóa</button>
+    <button id="bShow" class="warn">Xem đáp án</button>
+    <button id="bNext" class="pri" hidden>Câu tiếp theo →</button>
+  </div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov[hidden]{display:none}
+.card{background:var(--panel);border:3px solid var(--gold);border-radius:24px;padding:24px;max-width:560px;width:100%;text-align:center}
+.card h2{color:var(--gold);font-size:36px;line-height:1.1;margin:0 0 8px}
+.card p{margin:6px 0 14px}
+.card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.card button{padding:8px 20px;font-weight:800;background:var(--gold);color:var(--tink)}
+.card button.alt{background:#ffffff1f;color:var(--ink)}
+.res{max-height:40vh;overflow:auto;text-align:left;margin:10px 0 16px;font-size:15px}
+.res div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff22;padding:3px 0}
+.foot{text-align:center;font-size:14px;opacity:.7;margin:14px 0}
+</style>
+<p class="foot">Nội dung câu hỏi dựa trên tài liệu “Kỹ năng Trí tuệ cảm xúc” (Goleman; Woodward, HBR). Chọn ô chữ để ghép đáp án, bấm vào ô đã điền để gỡ ra. Mỗi câu 45 giây, tối đa 100 điểm.</p>
+</div>
+
+<div class="ov" id="start">
+  <div class="card">
+    <h2>Sẵn sàng chưa?</h2>
+    <p>20 bức hình, 20 từ khóa về Trí tuệ cảm xúc. Nhìn hình, đoán chữ!</p>
+    <div class="row">
+      <button id="m1">Chơi cá nhân</button>
+      <button id="m2" class="alt">2 đội luân phiên</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="end" hidden>
+  <div class="card">
+    <h2 id="endT">Kết thúc!</h2>
+    <p id="endS"></p>
+    <div class="res" id="endR"></div>
+    <div class="row"><button id="again">Chơi lại</button></div>
+  </div>
+</div>
+
+<script>
+{
+const Q=[
+{a:"CẢM XÚC",p:["😄","😢","😡","😨"],h:"Vui, buồn, giận, sợ… đều là gì?",n:"Quản lý cảm xúc bắt đầu từ việc nhận biết và gọi tên được cảm xúc của bản thân (Goleman, 2000)."},
+{a:"TRÍ TUỆ CẢM XÚC",p:["🧠","+","❤️","=","EI"],h:"Tên gọi đầy đủ của EI",n:"EI là khả năng thấu hiểu, làm chủ cảm xúc của mình và nhận biết cảm xúc người khác; có thể rèn luyện được (Mattingly & Kraiger, 2019)."},
+{a:"THẤU CẢM",p:["👟","🔁","👠","🫂"],h:"Đặt mình vào vị trí của người khác",n:"Thấu cảm gồm 3 loại: nhận thức, cảm xúc và quan tâm thấu cảm (Goleman, HBR 2017)."},
+{a:"QUAN TÂM",p:["👀","🎯","🧑"],h:"Attention – lấy người khác làm trung tâm",n:"Quan tâm là nền tảng của sự thấu cảm và khả năng xây dựng các mối quan hệ xã hội."},
+{a:"TRÌ HOÃN",p:["📋","⏳","🛋️","📺"],h:"“Để mai làm cũng được…”",n:"Nguyên nhân: sợ hỏng việc, không muốn làm, việc khó hoặc nhàm chán. Giải pháp: tập trung hành động, đặt khung giờ cố định, quy tắc nếu – thì."},
+{a:"KIỂM SOÁT",p:["😡","➡️","🎛️","➡️","😌"],h:"Làm chủ cơn giận trước khi phản ứng",n:"Tự kiểm soát cảm xúc là một trụ cột trong mô hình quản lý trí thông minh cảm xúc."},
+{a:"CĂNG THẲNG",p:["🤯","⏰","📚"],h:"Tên tiếng Việt của “stress”",n:"Làm việc với người hay căng thẳng: đừng phán xét, động viên, đề nghị giúp đỡ, hỏi han tình hình."},
+{a:"ĐỘNG VIÊN",p:["📣","💪","🙂"],h:"Tiếp thêm tinh thần cho người khác",n:"Động viên là một trong các cách làm việc hiệu quả với người hay căng thẳng."},
+{a:"ĐỒNG NGHIỆP",p:["👨‍💼","🤝","👩‍💼","🏢"],h:"Người cùng làm việc với bạn",n:"Chiến thuật ứng phó với đồng nghiệp khó chịu: hiểu nguyên nhân, nhìn lại bản thân, tự vệ chính đáng, nhờ giúp đỡ… (Woodward, HBR 2017)."},
+{a:"TRUNG LẬP",p:["⚖️","😐"],h:"Không nghiêng về bên nào",n:"DNA của làm chủ đối thoại: Rõ ràng – Trung lập – Chừng mực."},
+{a:"GIỌNG ĐIỆU",p:["🗣️","🎶","🔊"],h:"Cách nói lên – xuống, nhanh – chậm",n:"Duy trì giọng điệu trung lập là yếu tố then chốt khi đối thoại với người khó khăn."},
+{a:"NGÔN NGỮ CƠ THỂ",p:["🙆","🤷","🙅","💬"],h:"Cử chỉ, tư thế cũng biết “nói”",n:"Khi đối thoại cần lưu ý ngữ điệu, biểu cảm khuôn mặt và ngôn ngữ cơ thể."},
+{a:"GIỚI HẠN",p:["🚧","🛑","📏"],h:"Ý thức về ____ khi ứng xử với đồng nghiệp khó chịu",n:"Biết giới hạn của bản thân giúp bảo vệ sức khỏe tinh thần và hiệu quả công việc."},
+{a:"NGHỈ NGƠI",p:["☕","🛋️","😴"],h:"Cho mọi người ____ để tránh thấu cảm thái quá",n:"Kiềm chế thấu cảm thái quá: chia nhỏ công việc, giảm bớt hy sinh, cho mọi người nghỉ ngơi (Waytz, HBR 2016)."},
+{a:"CHIA NHỎ",p:["🍕","🔪","🧩"],h:"____ công việc",n:"Chia nhỏ công việc vừa giúp tránh thấu cảm thái quá, vừa giảm áp lực cho người hay căng thẳng."},
+{a:"NHỜ GIÚP ĐỠ",p:["🙋","🆘","🤝"],h:"Không ngại mở lời khi gặp khó",n:"Nhờ giúp đỡ là một chiến thuật ứng phó với đồng nghiệp khó chịu."},
+{a:"NẾU THÌ",p:["❓","IF","➡️","THEN","✅"],h:"Quy tắc ____ – ____ chống trì hoãn",n:"Khi việc khó, nhàm chán hoặc gây khó chịu: lập sẵn kế hoạch “Nếu tình huống X xảy ra, thì tôi sẽ làm Y”."},
+{a:"PHÁN XÉT",p:["👨‍⚖️","👉","😟"],h:"Đừng ____ người đang căng thẳng",n:"Không phán xét là nguyên tắc đầu tiên khi làm việc với người hay căng thẳng."},
+{a:"HIỆU SUẤT",p:["📈","⚙️","🏆"],h:"Nhân viên EI cao thường có ____ làm việc cao hơn",n:"Các công ty tìm kiếm ứng viên có EI cao vì họ làm việc hiệu quả và tạo không khí tích cực."},
+{a:"RÕ RÀNG",p:["🔍","💎","📢"],h:"Diễn đạt đúng sự thật",n:"Rõ ràng là yếu tố đầu tiên trong DNA của việc làm chủ đối thoại."}
+];
+const POOL=[..."AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXYÁÀẢÃẠẤẦẨẬẮẰÉÈẸẾỀỆÍÌÓÒỌỐỒỘỚỜỢÚÙỦỤỨỪỮỰÝ"];
+const T=45,$=i=>document.getElementById(i);
+let S={mode:1,i:0,sc:[0,0],res:[],started:false},cur,timer,left;
+
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function scores(){
+  const names=S.mode==2?["Đội A","Đội B"]:["Điểm"];
+  $("scores").innerHTML=names.map((n,k)=>`<div class="sc ${S.mode==2&&S.i%2==k?'on':''}"><b>${S.sc[k]}</b><span>${n}</span></div>`).join('');
+}
+function dots(){$("dots").innerHTML=Q.map((_,k)=>`<i class="${k<S.res.length?(S.res[k].ok?'ok':'no'):k==S.i?'cur':''}"></i>`).join('')}
+function load(){
+  const q=Q[S.i],ans=q.a.normalize('NFC'),words=ans.split(' ').map(w=>[...w]),letters=words.flat();
+  const extra=letters.length<=10?14-letters.length:5;
+  const tiles=letters.slice();for(let k=0;k<extra;k++)tiles.push(POOL[Math.random()*POOL.length|0]);
+  cur={words,letters,tiles:shuf(tiles).map(c=>({c,u:false})),slots:letters.map(()=>null),lock:letters.map(()=>false),hints:0,done:false};
+  $("qn").textContent=`Câu ${S.i+1}/${Q.length}`+(S.mode==2?` · Lượt ${S.i%2?'Đội B':'Đội A'}`:'');
+  $("pic").innerHTML=q.p.map(x=>/^[A-Z=+]+$/.test(x)?`<span class="tx">${x}</span>`:`<span>${x}</span>`).join('');
+  $("hint").innerHTML=`Gợi ý: <em>${q.h}</em> · ${letters.length} chữ cái, ${words.length} từ`;
+  $("msg").textContent='';$("exp").className='exp';
+  ["bHint","bClear","bShow"].forEach(b=>$(b).hidden=false);$("bNext").hidden=true;
+  render();scores();dots();startTimer();
+}
+function render(){
+  let k=0;
+  $("slots").innerHTML=cur.words.map(w=>`<div class="word">${w.map(()=>{const i=k++,t=cur.slots[i];return `<button class="slot ${t!=null?'f':''} ${cur.lock[i]?'lk':''}" data-s="${i}" aria-label="Ô ${i+1}">${t!=null?cur.tiles[t].c:''}</button>`}).join('')}</div>`).join('');
+  $("tiles").innerHTML=cur.tiles.map((t,i)=>`<button class="tile ${t.u?'used':''}" data-t="${i}">${t.c}</button>`).join('');
+}
+function startTimer(){
+  clearInterval(timer);left=T;tick();
+  timer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(timer);finish(false,true)}},1000);
+}
+function tick(){$("timer").textContent=left;$("timer").classList.toggle('low',left<=10);$("tfill").style.width=(left/T*100)+'%'}
+function place(t){
+  if(cur.done||cur.tiles[t].u)return;
+  const i=cur.slots.indexOf(null);if(i<0)return;
+  cur.slots[i]=t;cur.tiles[t].u=true;render();check();
+}
+function unplace(i){
+  if(cur.done||cur.lock[i]||cur.slots[i]==null)return;
+  cur.tiles[cur.slots[i]].u=false;cur.slots[i]=null;render();
+}
+function clearAll(){cur.slots.forEach((t,i)=>{if(t!=null&&!cur.lock[i]){cur.tiles[t].u=false;cur.slots[i]=null}});render()}
+function hint(){
+  if(cur.done)return;
+  const i=cur.lock.indexOf(false);if(i<0)return;
+  clearAll();
+  const t=cur.tiles.findIndex(x=>!x.u&&x.c===cur.letters[i]);
+  cur.slots[i]=t;cur.tiles[t].u=true;cur.lock[i]=true;cur.hints++;
+  $("msg").textContent=`Đã mở ${cur.hints} chữ`;render();check();
+}
+function check(){
+  if(cur.slots.includes(null))return;
+  const g=cur.slots.map(t=>cur.tiles[t].c).join('');
+  if(g===cur.letters.join(''))finish(true);
+  else{const s=$("slots");s.classList.remove('bad');void s.offsetWidth;s.classList.add('bad');$("msg").textContent='Chưa đúng, thử lại nhé!'}
+}
+function finish(ok,timeout){
+  if(cur.done)return;cur.done=true;clearInterval(timer);
+  const pts=ok?Math.max(20,100-20*cur.hints):0,team=S.mode==2?S.i%2:0;
+  S.sc[team]+=pts;S.res.push({ok,pts,team});
+  cur.tiles=cur.letters.map(c=>({c,u:true}));cur.slots=cur.letters.map((_,i)=>i);render();
+  if(ok)$("slots").classList.add('ok');
+  $("msg").textContent=ok?`Chính xác! +${pts} điểm`:(timeout?'Hết giờ!':'Đáp án là:');
+  $("expA").textContent=Q[S.i].a;$("expT").textContent=Q[S.i].n;$("exp").className='exp show';
+  ["bHint","bClear","bShow"].forEach(b=>$(b).hidden=true);
+  $("bNext").hidden=false;$("bNext").textContent=S.i==Q.length-1?'Xem kết quả →':'Câu tiếp theo →';
+  $("bNext").focus();scores();dots();save();
+}
+function next(){if(S.i<Q.length-1){S.i++;save();load()}else end()}
+function end(){
+  const okN=S.res.filter(r=>r.ok).length;
+  $("endT").textContent=S.mode==2?(S.sc[0]==S.sc[1]?'Hòa nhau!':(S.sc[0]>S.sc[1]?'Đội A thắng!':'Đội B thắng!')):'Hoàn thành!';
+  $("endS").textContent=S.mode==2?`Đội A: ${S.sc[0]} điểm · Đội B: ${S.sc[1]} điểm`:`Bạn đoán đúng ${okN}/${Q.length} câu, tổng ${S.sc[0]} điểm.`;
+  $("endR").innerHTML=Q.map((q,k)=>{const r=S.res[k]||{};return `<div><span>${k+1}. ${q.a}</span><span>${r.ok?'✔ +'+r.pts:'✘'}</span></div>`}).join('');
+  $("end").hidden=false;
+}
+function begin(m){S={mode:m,i:0,sc:[0,0],res:[],started:true};$("start").hidden=true;$("end").hidden=true;save();load()}
+function save(){}
+$("m1").onclick=()=>begin(1);$("m2").onclick=()=>begin(2);
+$("again").onclick=()=>{$("end").hidden=true;$("start").hidden=false};
+$("tiles").onclick=e=>{const b=e.target.closest('[data-t]');if(b)place(+b.dataset.t)};
+$("slots").onclick=e=>{const b=e.target.closest('[data-s]');if(b)unplace(+b.dataset.s)};
+$("bHint").onclick=hint;$("bClear").onclick=()=>!cur.done&&clearAll();
+$("bShow").onclick=()=>finish(false,false);$("bNext").onclick=next;
+addEventListener('keydown',e=>{
+  if(!cur||!$("start").hidden)return;
+  if(e.key==='Backspace'&&!cur.done){for(let i=cur.slots.length-1;i>=0;i--)if(cur.slots[i]!=null&&!cur.lock[i]){unplace(i);break}}
+  if(e.key==='Enter'&&cur.done&&document.activeElement!==$("bNext"))next();
+});
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({S}));
+const startUp=d=>{if(d&&d.S&&d.S.started){S=d.S;$("start").hidden=true;if(S.res.length>S.i){if(S.i>=Q.length-1){end();return}S.i++}load()}};
+h?.ready?h.ready(startUp):startUp(h?.data);
+}
+</script>
+</body>
+</html>

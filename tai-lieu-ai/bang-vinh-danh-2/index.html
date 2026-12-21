@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>if(!window.claude){window.claude={use:async()=>({save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}})}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo bằng vinh danh</title>
+<meta name="claude:search" content="Công cụ tạo bằng vinh danh theo mẫu đỏ – vàng kem: nhập họ tên, chức vụ, danh hiệu, ngày ký và tải ảnh chân dung, logo lên để thay vào bằng. Xem trước ngay trên khung hình rồi tải về file PNG hoặc JPG chất lượng in. Giống một trình chỉnh sửa giấy khen, chứng nhận, certificate maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;1,600&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e1,#1d0b10);--card:light-dark(#fffaf0,#2a1218);--ink:light-dark(#2a1014,#f6e9d6);--muted:light-dark(#6d5a52,#c9b3a6);--red:#9c1c36;--gold:#c99a3e;--line:light-dark(#e6d7b8,#4a2630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1{font:600 34px/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(135deg,#b3233e,#7d1230);color:#f8e7c0;padding:18px 20px}
+header div{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
+header p{margin:0;font-size:14px;color:#f3d9b0}
+main{max-width:1400px;margin:auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:12px}
+@media(max-width:900px){.stage{position:static}}
+canvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 10px 30px rgba(80,10,25,.25)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+button,.btn{font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;color:var(--muted)}
+form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font:600 22px/1.1 "Cormorant Garamond",serif;color:var(--red);margin-bottom:8px}
+:root[data-theme=dark] legend{color:#f0b9a0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) legend{color:#f0b9a0}}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;font:16px Montserrat,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=file]{font-size:14px;width:100%}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row button{min-height:36px;padding:0 12px;font-size:13px}
+#blist{margin:10px 0 0;padding-left:22px;font-size:14px}#blist li{padding:4px 0;cursor:pointer}#blist li:hover{color:var(--red);text-decoration:underline}
+</style>
+<header><div><h1>Tạo bằng vinh danh</h1><p>Sửa chữ, thay ảnh bên phải — bằng cập nhật ngay, tải về PNG 2296×1624 px.</p></div></header>
+<main>
+<section class="stage">
+<canvas id="cv" width="2296" height="1624" aria-label="Bản xem trước bằng vinh danh"></canvas>
+<div class="acts">
+<button type="button" id="dlPng">Tải PNG</button>
+<button type="button" id="dlJpg" class="alt">Tải JPG</button>
+<button type="button" id="reset" class="alt">Khôi phục nội dung mẫu</button>
+</div>
+<p class="note" id="msg">Nếu nút tải không hoạt động: nhấp chuột phải (hoặc nhấn giữ trên điện thoại) vào hình rồi chọn “Lưu hình ảnh”.</p>
+</section>
+
+<form id="f" autocomplete="off">
+<fieldset>
+<legend>Người được vinh danh</legend>
+<label for="name">Họ và tên</label><input type="text" id="name" value="Tạ Nguyên Phúc">
+<label for="role">Chức vụ / nghề nghiệp</label><input type="text" id="role" value="ĐẠO DIỄN CATWALK">
+<label for="cat">Danh xưng (trong khung)</label><input type="text" id="cat" value="DOANH NHÂN">
+<label for="award">Danh hiệu (dải ruy băng)</label><input type="text" id="award" value="DOANH NHÂN XUẤT SẮC NĂM 2026">
+<label for="nsize">Cỡ chữ họ tên: <span id="nsv"></span></label><input type="range" id="nsize" min="60" max="130" value="100">
+</fieldset>
+
+<fieldset>
+<legend>Ảnh chân dung</legend>
+<input type="file" id="photo" accept="image/*" aria-label="Chọn ảnh chân dung">
+<label for="pz">Phóng to</label><input type="range" id="pz" min="100" max="300" value="100">
+<div class="two">
+<div><label for="px">Dịch ngang</label><input type="range" id="px" min="-100" max="100" value="0"></div>
+<div><label for="py">Dịch dọc</label><input type="range" id="py" min="-100" max="100" value="0"></div>
+</div>
+<div class="row"><button type="button" class="alt" id="clrPhoto">Bỏ ảnh</button></div>
+</fieldset>
+
+<fieldset>
+<legend>Tạo hàng loạt</legend>
+<label for="list">Dán danh sách, mỗi dòng: Họ tên | Chức vụ</label>
+<textarea id="list" rows="6" placeholder="Nguyễn Văn An | GIÁM ĐỐC CÔNG TY ABC&#10;Trần Thị Bình | NHÀ THIẾT KẾ THỜI TRANG"></textarea>
+<p class="note">Bỏ trống phần chức vụ thì dùng chức vụ đang nhập ở trên. Có thể dán thẳng hai cột từ Excel. Ảnh chân dung và các chữ khác giữ nguyên cho cả danh sách.</p>
+<div class="row" style="margin-top:8px"><button type="button" id="zip">Tải tất cả (1 file ZIP)</button><button type="button" class="alt" id="each">Tải từng file PNG</button><span class="note" id="bmsg"></span></div>
+<ol id="blist"></ol>
+</fieldset>
+
+<fieldset>
+<legend>Đầu bằng</legend>
+<label for="h1">Quốc hiệu</label><input type="text" id="h1" value="CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM">
+<label for="h2">Tiêu ngữ</label><input type="text" id="h2" value="Độc lập - Tự do - Hạnh phúc">
+<label for="org">Đơn vị tổ chức</label><input type="text" id="org" value="VIỆN NGHIÊN CỨU HƯỚNG NGHIỆP HỘI NHẬP QUỐC TẾ">
+<label for="title">Tiêu đề lớn</label><input type="text" id="title" value="VINH DANH">
+</fieldset>
+
+<fieldset>
+<legend>Ngày ký và người ký</legend>
+<div class="two">
+<div><label for="dL">Ngày (trái)</label><input type="text" id="dL" value="Ngày 20 tháng 01 năm 2027"></div>
+<div><label for="dR">Ngày (phải)</label><input type="text" id="dR" value="Ngày 20 tháng 01 năm 2027"></div>
+<div><label for="sL">Chức danh ký (trái)</label><input type="text" id="sL" value="TRƯỞNG BAN TỔ CHỨC"></div>
+<div><label for="sR">Chức danh ký (phải)</label><input type="text" id="sR" value="VIỆN TRƯỞNG"></div>
+<div><label for="nL">Tên người ký (trái)</label><input type="text" id="nL" value=""></div>
+<div><label for="nR">Tên người ký (phải)</label><input type="text" id="nR" value=""></div>
+</div>
+<p class="note">Để trống tên người ký nếu muốn chừa chỗ ký tay và đóng dấu.</p>
+</fieldset>
+</form>
+</main>
+
+<script src="logos.js"></script>
+<script>
+{
+const W=2296,H=1624,cv=document.getElementById('cv'),c=cv.getContext('2d'),$=i=>document.getElementById(i);
+const img={photo:null,logoL:null,logoR:null};
+[['logoL',typeof LOGO_L!=='undefined'?LOGO_L:''],['logoR',typeof LOGO_R!=='undefined'?LOGO_R:'']].forEach(([k,u])=>{if(!u)return;const i=new Image();i.onload=()=>{img[k]=i;draw()};i.src=u});
+const ids=['name','role','cat','award','nsize','pz','px','py','h1','h2','org','title','dL','dR','sL','sR','nL','nR'];
+const defaults={};ids.forEach(i=>defaults[i]=$(i).value);
+
+function sp(text,px){return text}
+function txt(s,x,y,font,color,ls=0,align='center',maxW=0){
+  c.font=font;c.fillStyle=color;c.textBaseline='alphabetic';
+  if('letterSpacing' in c)c.letterSpacing=ls+'px';
+  let w=c.measureText(s).width;
+  if(maxW&&w>maxW){const k=maxW/w;c.save();c.translate(x,y);c.scale(k,1);c.textAlign=align;c.fillText(s,0,0);c.restore();}
+  else{c.textAlign=align;c.fillText(s,x,y);}
+  if('letterSpacing' in c)c.letterSpacing='0px';
+}
+function goldGrad(y0,y1){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#fff1b8');g.addColorStop(.35,'#e9c46a');g.addColorStop(.6,'#b8862f');g.addColorStop(1,'#f3d98a');return g}
+function redGrad(y0,y1,a='#b8253f',b='#86142f'){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+
+function pattern(){
+  c.fillStyle='#f6eed0';c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(196,168,104,.22)';c.lineWidth=4;
+  const s=190;
+  for(let y=-s/2,r=0;y<H+s;y+=s*0.86,r++)for(let x=(r%2?s/2:0)-s/2;x<W+s;x+=s){
+    c.beginPath();c.arc(x,y,72,0,Math.PI*2);c.stroke();
+    c.beginPath();c.arc(x,y,40,0,Math.PI*2);c.stroke();
+    c.beginPath();c.moveTo(x-72,y);c.lineTo(x+72,y);c.moveTo(x,y-72);c.lineTo(x,y+72);c.stroke();
+    c.strokeRect(x-22,y-22,44,44);
+  }
+}
+function topShape(){
+  c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,560);
+  c.bezierCurveTo(2110,540,1975,600,1975,700);
+  c.bezierCurveTo(1975,800,1960,872,1880,862);
+  c.bezierCurveTo(1700,830,1500,520,1150,515);
+  c.bezierCurveTo(800,520,600,800,420,860);
+  c.bezierCurveTo(340,885,300,840,300,780);
+  c.bezierCurveTo(300,650,200,560,0,550);c.closePath();
+}
+function cornerL(){c.beginPath();c.moveTo(0,1340);c.bezierCurveTo(160,1325,250,1380,330,1460);c.bezierCurveTo(420,1560,470,1590,520,H);c.lineTo(0,H);c.closePath()}
+function cornerR(){c.beginPath();c.moveTo(W,1340);c.bezierCurveTo(2140,1325,2010,1370,1920,1460);c.bezierCurveTo(1830,1555,1800,1600,1790,H);c.lineTo(W,H);c.closePath()}
+function layered(fn,dy){
+  c.save();c.shadowColor='rgba(90,10,30,.35)';c.shadowBlur=30;c.translate(0,dy);fn();c.fillStyle='#e0566e';c.fill();c.restore();
+  fn();c.fillStyle=redGrad(0,900);c.fill();
+}
+function scallop(cx,cy,r,n=18,a=.055){
+  c.beginPath();for(let i=0;i<=360;i++){const t=i/360*Math.PI*2,rr=r*(1+a*Math.cos(n*t));const x=cx+rr*Math.cos(t),y=cy+rr*Math.sin(t);i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();
+}
+function seal(cx,cy,r){
+  c.save();c.shadowColor='rgba(60,10,20,.45)';c.shadowBlur=25;c.shadowOffsetY=8;
+  scallop(cx,cy,r);const g=c.createRadialGradient(cx-r*.4,cy-r*.5,r*.1,cx,cy,r*1.1);g.addColorStop(0,'#fff0c0');g.addColorStop(.45,'#e0b25a');g.addColorStop(.8,'#a8762a');g.addColorStop(1,'#e8c77a');c.fillStyle=g;c.fill();c.restore();
+}
+function drawImg(im,cx,cy,r,z=1,ox=0,oy=0){
+  c.save();c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.clip();
+  const s=Math.max(2*r/im.width,2*r/im.height)*z,w=im.width*s,h=im.height*s;
+  c.drawImage(im,cx-w/2+ox*r,cy-h/2+oy*r,w,h);c.restore();
+}
+function logo(cx,cy,key){
+  seal(cx,cy,125);
+  c.beginPath();c.arc(cx,cy,98,0,Math.PI*2);c.fillStyle=redGrad(cy-98,cy+98,'#c0283f','#7a1029');c.fill();
+  c.lineWidth=5;c.strokeStyle='#f6d98d';c.stroke();
+  if(img[key])drawImg(img[key],cx,cy,96);
+  c.beginPath();c.arc(cx,cy,98,0,Math.PI*2);c.lineWidth=5;c.strokeStyle='#f6d98d';c.stroke();
+}
+function portrait(){
+  const cx=305,cy=530;
+  seal(cx,cy,255,20,.05);
+  c.beginPath();c.arc(cx,cy,205,0,Math.PI*2);c.fillStyle=goldGrad(cy-205,cy+205);c.fill();
+  c.beginPath();c.arc(cx,cy,195,0,Math.PI*2);
+  const bg=c.createLinearGradient(0,cy-195,0,cy+195);bg.addColorStop(0,'#5b8fd6');bg.addColorStop(1,'#cfe2f7');c.fillStyle=bg;c.fill();
+  if(img.photo)drawImg(img.photo,cx,cy,195,$('pz').value/100,$('px').value/100,$('py').value/100);
+  else{c.save();c.beginPath();c.arc(cx,cy,195,0,Math.PI*2);c.clip();c.fillStyle='rgba(255,255,255,.85)';
+    c.beginPath();c.arc(cx,cy-40,70,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(cx,cy+170,140,120,0,0,Math.PI*2);c.fill();c.restore();
+    txt('Chọn ảnh chân dung',cx,cy+90,'600 22px Montserrat','#3a5a86');}
+}
+function badge(){
+  const x0=780,x1=1520,y0=615,y1=725,r=55;
+  c.save();c.shadowColor='rgba(70,5,20,.45)';c.shadowBlur=22;c.shadowOffsetY=10;
+  c.fillStyle=redGrad(602,728,'#a51f3a','#6d0f25');c.fillRect(830,602,640,126);
+  c.beginPath();c.roundRect(x0,y0,x1-x0,y1-y0,r);c.fillStyle=redGrad(y0,y1,'#b3263f','#7a1229');c.fill();c.restore();
+  c.beginPath();c.roundRect(x0+4,y0+4,x1-x0-8,y1-y0-8,r-4);c.strokeStyle='rgba(240,120,140,.45)';c.lineWidth=3;c.stroke();
+  txt($('cat').value,1150,690,'400 58px Montserrat','#f0d68a',10,'center',660);
+}
+function ribbon(){
+  c.save();c.shadowColor='rgba(70,5,20,.35)';c.shadowBlur=18;c.shadowOffsetY=8;
+  c.beginPath();c.moveTo(320,1122);c.lineTo(1968,1122);c.lineTo(1885,1170);c.lineTo(1968,1218);c.lineTo(320,1218);c.lineTo(405,1170);c.closePath();
+  c.fillStyle=redGrad(1122,1218,'#b9283f','#8a1530');c.fill();c.restore();
+  txt($('award').value,1146,1193,'800 58px Montserrat','#ffffff',9,'center',1380);
+}
+function draw(){
+  c.clearRect(0,0,W,H);
+  pattern();
+  layered(topShape,12);
+  layered(cornerL,-10);layered(cornerR,-10);
+  // header
+  txt($('h1').value,1148,108,'700 40px "Noto Serif",serif','#fbeccb',1,'center',980);
+  txt($('h2').value,1148,156,'700 37px "Noto Serif",serif','#fbeccb',0,'center',700);
+  c.fillStyle='#d9ad55';c.fillRect(805,184,688,3);
+  txt($('org').value,1148,262,'500 35px Montserrat','#f8ead0',6,'center',1100);
+  // big title
+  c.save();c.shadowColor='rgba(60,0,15,.55)';c.shadowBlur=14;c.shadowOffsetY=6;
+  txt($('title').value,1148,455,'600 196px "Cormorant Garamond",serif',goldGrad(300,460),6,'center',1120);c.restore();
+  badge();
+  txt($('role').value,1150,810,'italic 600 38px Montserrat','#2f3b48',6,'center',1100);
+  // name
+  const ns=$('nsize').value/100;$('nsv').textContent=Math.round(ns*100)+'%';
+  c.save();c.shadowColor='rgba(110,20,40,.18)';c.shadowBlur=6;c.shadowOffsetY=3;
+  txt($('name').value,1160,1040,(240*ns)+'px "Great Vibes",cursive','#6e1428',0,'center',1560);c.restore();
+  c.setLineDash([10,8]);c.strokeStyle='#c2413f';c.lineWidth=2;c.beginPath();c.moveTo(405,1082);c.lineTo(1890,1082);c.stroke();c.setLineDash([]);
+  ribbon();
+  // signatures
+  [[665,'dL','sL','nL'],[1643,'dR','sR','nR']].forEach(([x,d,s,n])=>{
+    txt($(d).value,x,1258,'700 25px "Noto Serif",serif','#2a1a1a',0,'center',520);
+    txt($(s).value,x,1302,'700 29px "Noto Serif",serif','#2a1a1a',0,'center',520);
+    if($(n).value.trim())txt($(n).value,x,1500,'700 31px "Noto Serif",serif','#2a1a1a',0,'center',520);
+  });
+  logo(188,152,'logoL');logo(2115,160,'logoR');
+  portrait();
+}
+function load(input,key){input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;const u=URL.createObjectURL(f);const i=new Image();i.onload=()=>{img[key]=i;draw()};i.src=u})}
+load($('photo'),'photo');
+$('f').addEventListener('input',draw);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('clrPhoto').onclick=()=>{img.photo=null;$('photo').value='';['pz'].forEach(i=>$(i).value=100);['px','py'].forEach(i=>$(i).value=0);draw()};
+$('reset').onclick=()=>{ids.forEach(i=>$(i).value=defaults[i]);draw()};
+
+const msg=$('msg');let dl=null;
+async function save(type){
+  const name='Vinh danh - '+(($('name').value.trim()||'mau').normalize('NFC').replace(/[^\p{L}\p{N} _.-]/gu,''))+(type==='image/png'?'.png':'.jpg');
+  const blob=await new Promise(r=>cv.toBlob(r,type,.95));
+  try{await saveFile(name,blob);msg.textContent='Đã tải: '+name}
+  catch(e){msg.textContent='Chưa tải được ('+errText(e)+'). Có thể nhấp chuột phải (hoặc nhấn giữ) vào hình rồi chọn “Lưu hình ảnh”.'}
+}
+$('dlPng').onclick=()=>save('image/png');$('dlJpg').onclick=()=>save('image/jpeg');
+
+function rows(){return $('list').value.split(/\r?\n/).map(l=>l.split(/\s*[|\t]\s*/)).map(([n,r])=>[(n||'').trim(),(r||'').trim()]).filter(r=>r[0])}
+function showList(){const b=$('blist');b.textContent='';rows().forEach(([n,r],k)=>{const li=document.createElement('li');li.textContent=n+(r?' — '+r:'');li.title='Bấm để xem bằng này';li.onclick=()=>{$('name').value=n;if(r)$('role').value=r;draw()};b.appendChild(li)});$('bmsg').textContent=rows().length?rows().length+' người':''}
+$('list').addEventListener('input',showList);showList();
+// ---- ZIP tự viết (không nén, PNG vốn đã nén) ----
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  for(const f of files){
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);
+    h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(h.buffer,nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);
+    ch.setUint16(12,dt,true);ch.setUint16(14,dd,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);
+    ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(ch.buffer,nm);off+=30+nm.length+sz;
+  }
+  const cs=cen.reduce((a,x)=>a+(x.byteLength),0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'});
+}
+function safeName(k,n){return String(k+1).padStart(2,'0')+' - '+(n.normalize('NFC').replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ').trim()||'ban')}
+async function renderAll(list,onEach){
+  const keep={name:$('name').value,role:$('role').value};
+  try{for(let k=0;k<list.length;k++){
+    const [n,r]=list[k];$('name').value=n;$('role').value=r||keep.role;draw();
+    const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+    await onEach(k,n,blob);await new Promise(res=>setTimeout(res,0));
+  }}finally{$('name').value=keep.name;$('role').value=keep.role;draw()}
+}
+const errText=e=>({declined:'thầy đã bấm hủy ở hộp xác nhận',rate_limited:'đang có một hộp xác nhận khác mở',too_large:'file quá lớn',unavailable:'trình xem này không cho tải file',host_unavailable:'ứng dụng này không lưu được file — hãy mở bằng trình duyệt trên máy tính',not_granted:'trang chưa được cấp quyền tải'}[e?.code]||('lỗi '+(e?.code||e?.message||e)));
+async function getDl(){dl=dl||await (window.claude?.use?.('downloads')??null);return dl}
+async function saveFile(filename,data){
+  const d=await getDl();if(!d)throw {code:'unavailable'};
+  for(let t=0;t<5;t++){try{return await d.save({filename,data})}catch(e){if(e?.code==='rate_limited'){await new Promise(r=>setTimeout(r,1500));continue}throw e}}
+  throw {code:'rate_limited'};
+}
+let busy=false;
+$('zip').onclick=async()=>{
+  const list=rows(),bm=$('bmsg');if(busy)return;if(!list.length){bm.textContent='Chưa có tên nào trong danh sách.';return}
+  busy=true;
+  try{
+    const files=[];
+    await renderAll(list,async(k,n,blob)=>{bm.textContent='Đang tạo '+(k+1)+'/'+list.length+'…';files.push({name:safeName(k,n)+'.png',data:new Uint8Array(await blob.arrayBuffer())})});
+    bm.textContent='Đang đóng gói ZIP… hãy bấm Đồng ý ở hộp xác nhận tải file.';
+    await saveFile('Bang vinh danh - '+list.length+' nguoi.zip',makeZip(files));
+    bm.textContent='Đã tải '+list.length+' bằng trong 1 file ZIP.';
+  }catch(e){bm.textContent='Chưa tải được: '+errText(e)+'. Thầy thử nút “Tải từng file PNG”.'}
+  finally{busy=false}
+};
+$('each').onclick=async()=>{
+  const list=rows(),bm=$('bmsg');if(busy)return;if(!list.length){bm.textContent='Chưa có tên nào trong danh sách.';return}
+  busy=true;let ok=0;
+  try{
+    await renderAll(list,async(k,n,blob)=>{
+      bm.textContent='File '+(k+1)+'/'+list.length+': bấm Đồng ý ở hộp xác nhận…';
+      try{await saveFile(safeName(k,n)+'.png',blob);ok++}catch(e){if(e?.code==='declined')return;throw e}
+    });
+    bm.textContent='Đã tải '+ok+'/'+list.length+' file PNG.';
+  }catch(e){bm.textContent='Dừng ở '+ok+'/'+list.length+': '+errText(e)+'.'}
+  finally{busy=false}
+};
+
+draw();
+Promise.all(['600 196px "Cormorant Garamond"','240px "Great Vibes"','700 40px "Noto Serif"','400 58px Montserrat','800 58px Montserrat','italic 600 38px Montserrat','500 35px Montserrat'].map(f=>document.fonts.load(f,'ÂẠỄ'))).then(draw,draw);
+document.fonts.ready.then(draw);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

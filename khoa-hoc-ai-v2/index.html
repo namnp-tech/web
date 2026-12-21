@@ -45,13 +45,13 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;margin-right:auto;white-space:nowrap}
 .logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:15px}
 .logo span{color:var(--mute);font-weight:500}
-nav .links{display:flex;gap:26px}
-nav .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+nav .links{display:flex;gap:clamp(14px,1.8vw,26px)}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 nav .links a:hover{color:var(--red)}
 .pill{font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--red);background:var(--redsoft);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
-@media(max-width:1000px){nav .links{display:none}}
-@media(max-width:440px){.logo span{display:none}}
+@media(max-width:1240px){.logo span{display:none}}
+@media(max-width:900px){nav .links{display:none}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>PN</i>Nguyễn Phương Nam<span>· Giảng viên AI</span></a>

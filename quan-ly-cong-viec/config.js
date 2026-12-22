@@ -5,6 +5,6 @@
 // TUYỆT ĐỐI KHÔNG dán service_role key vào file này.
 // =============================================================
 window.QLCV_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://gfbofynqdvodnprcgehx.supabase.co",
+  SUPABASE_ANON_KEY: ""   // thầy dán anon public key vào giữa hai dấu ngoặc kép
 };

@@ -11,7 +11,7 @@ Mã nguồn công khai nhưng **không có dữ liệu**. Dữ liệu (việc, l
 - `config.js` đã có Project URL.
 
 ## Thầy còn làm
-1. **Dán anon key:** mở `config.js` trên GitHub (bút chì Edit), dán anon public key
+1. **Dán anon key:** trên GitHub chọn nhánh **gh-pages** (trang web chạy từ nhánh này), mở `quan-ly-cong-viec/config.js` (bút chì Edit), dán anon public key
    (Supabase > Project Settings > API Keys) vào `SUPABASE_ANON_KEY`, bấm Commit changes.
    Không dán service_role key vào file này.
 2. **Đăng nhập:** mở trang, bấm "Đăng nhập bằng Google" với namnp@ueh.edu.vn, hoặc dùng email và mật khẩu của tài khoản đó.

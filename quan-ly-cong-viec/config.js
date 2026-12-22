@@ -6,5 +6,5 @@
 // =============================================================
 window.QLCV_CONFIG = {
   SUPABASE_URL: "https://gfbofynqdvodnprcgehx.supabase.co",
-  SUPABASE_ANON_KEY: ""   // thầy dán anon public key vào giữa hai dấu ngoặc kép
+  SUPABASE_ANON_KEY: "sb_publishable_fh5aYjpB_9f7LXHp8CoYTw_-wRk8Btx"   // thầy dán anon public key vào giữa hai dấu ngoặc kép
 };

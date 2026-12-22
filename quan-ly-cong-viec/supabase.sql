@@ -20,3 +20,7 @@ create policy "qlcv_chi_chu_so_huu" on public.qlcv_items
   for all to authenticated
   using (user_id = auth.uid() and (auth.jwt() ->> 'email') = 'EMAIL_CUA_THAY')
   with check (user_id = auth.uid() and (auth.jwt() ->> 'email') = 'EMAIL_CUA_THAY');
+
+-- Cho phép tài khoản đã đăng nhập và Apps Script (service_role) dùng bảng (RLS ở trên vẫn giới hạn đúng email).
+grant select, insert, update, delete on public.qlcv_items to authenticated;
+grant all on public.qlcv_items to service_role;

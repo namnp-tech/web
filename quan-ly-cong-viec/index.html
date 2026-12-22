@@ -245,20 +245,22 @@ const PLAT=['Fanpage cựu SV','Fanpage Khoa','Facebook cá nhân','TikTok','You
 /* ---------- store (Supabase) ---------- */
 const TB='qlcv_items';
 const items=new Map();
-let sb=null,user=null,busy=0;
+let sb=null,user=null,busy=0,lastW=0;
 const list=k=>[...items.values()].filter(x=>x.kind===k);
 const settings=()=>{const s=items.get('settings');return Object.assign({},DEF,s||{})};
 const row=it=>{const{id,kind,...data}=it;return{user_id:user.id,id,kind,data:JSON.parse(JSON.stringify(data)),updated_at:new Date().toISOString()}};
-async function write(it){if(!sb||!user)return;busy++;const{error}=await sb.from(TB).upsert(row(it));busy--;if(error)toast('Chưa lưu được: '+error.message)}
-async function writeMany(arr){if(!sb||!user)return;busy++;for(let i=0;i<arr.length;i+=200){const{error}=await sb.from(TB).upsert(arr.slice(i,i+200).map(row));if(error){toast('Chưa lưu được: '+error.message);break}}busy--}
-async function erase(id){if(!sb||!user)return;busy++;const{error}=await sb.from(TB).delete().eq('user_id',user.id).eq('id',id);busy--;if(error)toast('Chưa xóa được: '+error.message)}
+async function write(it){if(!sb||!user)return;busy++;lastW=Date.now();const{error}=await sb.from(TB).upsert(row(it));busy--;if(error)toast('Chưa lưu được: '+error.message)}
+async function writeMany(arr){if(!sb||!user)return;busy++;lastW=Date.now();for(let i=0;i<arr.length;i+=200){const{error}=await sb.from(TB).upsert(arr.slice(i,i+200).map(row));if(error){toast('Chưa lưu được: '+error.message);break}}busy--}
+async function erase(id){if(!sb||!user)return;busy++;lastW=Date.now();const{error}=await sb.from(TB).delete().eq('user_id',user.id).eq('id',id);busy--;if(error)toast('Chưa xóa được: '+error.message)}
 const uid=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function save(it){if(!it.id)it.id=uid(it.kind[0]);it.at=new Date().toISOString();items.set(it.id,it);render();write(it)}
 function del(id){items.delete(id);render();erase(id)}
 function setSync(t){$('sync').textContent=t}
 async function pull(){
  if(!sb||!user||busy)return;
+ const t0=Date.now();
  const all=[];for(let f=0;;f+=1000){const{data,error}=await sb.from(TB).select('id,kind,data').range(f,f+999);if(error){setSync('Chưa tải được dữ liệu');return}all.push(...data);if(data.length<1000)break}
+ if(busy||lastW>=t0)return;
  items.clear();const ev=[];let up='';
  for(const r of all){if(r.kind==='cal'){(r.data.events||[]).forEach(e=>ev.push(e));if((r.data.updated||'')>up)up=r.data.updated}else items.set(r.id,Object.assign({},r.data,{id:r.id,kind:r.kind}))}
  ev.sort((a,b)=>(a[0]+a[1]).localeCompare(b[0]+b[1]));CAL=mkCal(ev);

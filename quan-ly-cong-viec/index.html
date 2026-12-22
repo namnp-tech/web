@@ -112,6 +112,9 @@ input[type=email],input[type=password],input[type=search],input[type=text],input
 footer{color:var(--mut);font-size:12.5px;padding:20px 0 40px}
 @media(prefers-reduced-motion:no-preference){.card,.chip,.btn{transition:background .15s}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+body.ro #addTask,body.ro #addIdea,body.ro #addTask2,body.ro #addPost,body.ro #addChi,body.ro #addThu,body.ro #editCats,body.ro #setBudget,body.ro #addTet,body.ro #tetCats,body.ro #bImport,body.ro #mdDel,body.ro #mdF button[type=submit]{display:none!important}
+body.ro input[type=checkbox]{pointer-events:none;opacity:.55}
+body.ro #mdF input,body.ro #mdF select,body.ro #mdF textarea{pointer-events:none;background:transparent}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -123,7 +126,7 @@ footer{color:var(--mut);font-size:12.5px;padding:20px 0 40px}
    <p id="hello">Chào thầy</p>
   </div>
   <div class="hbtn">
-   <span class="badge" id="sync">Chưa đăng nhập</span>
+   <span class="badge" id="sync">Chưa đăng nhập</span><span class="badge" id="roTag" style="display:none">Chỉ xem</span>
    <button class="pill" id="bExport">Sao lưu</button>
    <button class="pill" id="bImport">Khôi phục</button>
    <button class="pill" id="bLogout">Đăng xuất</button>
@@ -245,16 +248,17 @@ const PLAT=['Fanpage cựu SV','Fanpage Khoa','Facebook cá nhân','TikTok','You
 /* ---------- store (Supabase) ---------- */
 const TB='qlcv_items';
 const items=new Map();
-let sb=null,user=null,busy=0,lastW=0;
+let sb=null,user=null,busy=0,lastW=0,RO=false;
+const roMsg=()=>toast('Tài khoản này chỉ để xem, không sửa được.');
 const list=k=>[...items.values()].filter(x=>x.kind===k);
 const settings=()=>{const s=items.get('settings');return Object.assign({},DEF,s||{})};
 const row=it=>{const{id,kind,...data}=it;return{user_id:user.id,id,kind,data:JSON.parse(JSON.stringify(data)),updated_at:new Date().toISOString()}};
-async function write(it){if(!sb||!user)return;busy++;lastW=Date.now();const{error}=await sb.from(TB).upsert(row(it));busy--;if(error)toast('Chưa lưu được: '+error.message)}
-async function writeMany(arr){if(!sb||!user)return;busy++;lastW=Date.now();for(let i=0;i<arr.length;i+=200){const{error}=await sb.from(TB).upsert(arr.slice(i,i+200).map(row));if(error){toast('Chưa lưu được: '+error.message);break}}busy--}
-async function erase(id){if(!sb||!user)return;busy++;lastW=Date.now();const{error}=await sb.from(TB).delete().eq('user_id',user.id).eq('id',id);busy--;if(error)toast('Chưa xóa được: '+error.message)}
+async function write(it){if(!sb||!user||RO)return;busy++;lastW=Date.now();const{error}=await sb.from(TB).upsert(row(it));busy--;if(error)toast('Chưa lưu được: '+error.message)}
+async function writeMany(arr){if(!sb||!user||RO){if(RO)roMsg();return}busy++;lastW=Date.now();for(let i=0;i<arr.length;i+=200){const{error}=await sb.from(TB).upsert(arr.slice(i,i+200).map(row));if(error){toast('Chưa lưu được: '+error.message);break}}busy--}
+async function erase(id){if(!sb||!user||RO)return;busy++;lastW=Date.now();const{error}=await sb.from(TB).delete().eq('user_id',user.id).eq('id',id);busy--;if(error)toast('Chưa xóa được: '+error.message)}
 const uid=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function save(it){if(!it.id)it.id=uid(it.kind[0]);it.at=new Date().toISOString();items.set(it.id,it);render();write(it)}
-function del(id){items.delete(id);render();erase(id)}
+function save(it){if(RO){roMsg();render();return}if(!it.id)it.id=uid(it.kind[0]);it.at=new Date().toISOString();items.set(it.id,it);render();write(it)}
+function del(id){if(RO){roMsg();render();return}items.delete(id);render();erase(id)}
 function setSync(t){$('sync').textContent=t}
 async function pull(){
  if(!sb||!user||busy)return;
@@ -268,6 +272,13 @@ async function pull(){
  calRange=ev.length?ev[0][0].split('-').reverse().join('/')+' đến '+ev[ev.length-1][0].split('-').reverse().join('/'):'';
  setSync('Đã đồng bộ '+new Date().toTimeString().slice(0,5));render();
 }
+async function setMode(){
+ RO=false;
+ const{data}=await sb.from('qlcv_viewers').select('owner_id').eq('viewer_id',user.id).limit(1);
+ if(data&&data.length&&data[0].owner_id!==user.id)RO=true;
+ document.body.classList.toggle('ro',RO);
+ $('roTag').style.display=RO?'':'none';
+}
 function gate(html){$('gate').innerHTML=html;$('gate').style.display='flex'}
 async function boot(){
  const C=window.QLCV_CONFIG||{};
@@ -276,17 +287,17 @@ async function boot(){
  sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
  const{data:{session}}=await sb.auth.getSession();
  if(!session){showLogin();return}
- user=session.user;$('gate').style.display='none';setSync('Đang tải…');await pull();
+ user=session.user;$('gate').style.display='none';setSync('Đang tải…');await setMode();await pull();
  setInterval(pull,60000);addEventListener('focus',pull);
 }
 function showLogin(msg){
- gate(`<form class="md" id="lg"><h2>Đăng nhập</h2><p class="hint" style="margin:4px 0 0">Trang quản lý công việc riêng của thầy Nam.</p>${msg?`<p style="color:var(--bad)">${esc(msg)}</p>`:''}<label for="lg-e">Email</label><input type="email" id="lg-e" autocomplete="username" required><label for="lg-p">Mật khẩu</label><input type="password" id="lg-p" autocomplete="current-password" required><div class="acts"><button type="button" class="btn ghost" id="lg-g">Đăng nhập bằng Google</button><button class="btn" type="submit">Đăng nhập</button></div></form>`);
+ gate(`<form class="md" id="lg"><h2>Đăng nhập</h2><p class="hint" style="margin:4px 0 0">Trang quản lý công việc riêng của thầy Nam. Người được thầy cho xem đăng nhập bằng tài khoản thầy cấp.</p>${msg?`<p style="color:var(--bad)">${esc(msg)}</p>`:''}<label for="lg-e">Email</label><input type="email" id="lg-e" autocomplete="username" required><label for="lg-p">Mật khẩu</label><input type="password" id="lg-p" autocomplete="current-password" required><div class="acts"><button type="button" class="btn ghost" id="lg-g">Đăng nhập bằng Google</button><button class="btn" type="submit">Đăng nhập</button></div></form>`);
  $('lg-g').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});
  $('lg').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Đang đăng nhập…';
   const{data,error}=await sb.auth.signInWithPassword({email:$('lg-e').value.trim(),password:$('lg-p').value});
-  if(error){showLogin('Sai email hoặc mật khẩu.');return}user=data.user;$('gate').style.display='none';await pull();setInterval(pull,60000);addEventListener('focus',pull)};
+  if(error){showLogin('Sai email hoặc mật khẩu.');return}user=data.user;$('gate').style.display='none';await setMode();await pull();setInterval(pull,60000);addEventListener('focus',pull)};
 }
-$('bLogout').onclick=async()=>{await sb?.auth.signOut();items.clear();CAL=[];user=null;render();showLogin()};
+$('bLogout').onclick=async()=>{await sb?.auth.signOut();items.clear();CAL=[];user=null;RO=false;document.body.classList.remove('ro');$('roTag').style.display='none';render();showLogin()};
 /* ---------- helpers ---------- */
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
 const ticked=key=>items.has('k-'+hash(key));

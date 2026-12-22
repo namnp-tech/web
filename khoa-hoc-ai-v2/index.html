@@ -338,6 +338,7 @@ footer a{color:var(--mute)}
 <script>
 {
 const TO = "namnp211083@gmail.com";
+const NEXT = "https://namnp-tech.github.io/web/khoa-hoc-ai-v2/?da-dang-ky=1#dang-ky";
 const G = "https://namnp-tech.github.io/";
 const mods = [
   ["AI tạo sinh từ gốc", "Hiểu AI làm được gì, không làm được gì, viết prompt ra kết quả đúng ý ngay lần đầu.", ["Cách AI tạo sinh hoạt động", "Công thức viết prompt chuẩn", "Bộ prompt mẫu theo nghề"]],
@@ -391,6 +392,12 @@ const draw = () => {
 $("bar").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { cur = +b.dataset.c; draw(); } });
 draw();
 
+addEventListener("pageshow", () => { const b = $("send"); b.disabled = false; b.textContent = "Gửi đăng ký →"; });
+if (new URLSearchParams(location.search).get("da-dang-ky") === "1") {
+  const m = $("msg"); m.className = "ok";
+  m.textContent = "Cảm ơn bạn! Thầy Nam đã nhận đăng ký. Bạn kiểm tra hộp thư (cả mục Spam/Quảng cáo) để xem mail cảm ơn kèm bản sao thông tin đã gửi.";
+  history.replaceState(null, "", location.pathname + "#dang-ky");
+}
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const msg = $("msg"), btn = $("send");
@@ -402,22 +409,27 @@ $("form").addEventListener("submit", async e => {
   if (!$("agree").checked) { msg.className = "err"; msg.textContent = "Vui lòng đánh dấu đồng ý để thầy liên hệ."; return; }
   const topics = mods.map((m, i) => $("t" + i).checked ? m[0] : "").filter(Boolean).join("; ") || "Chưa chọn";
   const data = {
-    "Họ tên": name, "Điện thoại": phone, "Email": email, "Công việc": $("job").value.trim(),
+    "Họ tên": name, "Điện thoại": phone, "email": email, "Công việc": $("job").value.trim(),
     "Gói học": $("plan").value, "Chủ đề muốn học": topics, "Hình thức": $("mode").value, "Thời gian": $("time").value,
     "Mức độ dùng AI": $("level").value, "Mong muốn": $("note").value.trim(),
-    _subject: "Đăng ký khóa AI cho người đi làm: " + name, _template: "table", _captcha: "false",
-    _replyto: email, _honey: $("hp").value
+    _subject: "Đăng ký khóa AI cho người đi làm: " + name, _template: "table",
+    _replyto: email, _honey: $("hp").value,
+    _next: NEXT,
+    _autoresponse: "Chào " + name + ",\n\n"
+      + "Cảm ơn bạn đã đăng ký khóa học AI cho người đi làm. Thầy đã nhận được thông tin của bạn (bản sao ở bên dưới) và sẽ liên hệ với bạn sớm để tư vấn gói học và lịch học phù hợp.\n\n"
+      + "Nếu cần trao đổi ngay, bạn có thể nhắn Zalo cho thầy: 0919 226 505.\n\n"
+      + "Trân trọng,\nNguyễn Phương Nam"
   };
   btn.disabled = true; btn.textContent = "Đang gửi…";
-  try {
-    const r = await fetch("https://formsubmit.co/ajax/" + TO, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) === "false") throw new Error(j.message || "Lỗi máy chủ");
-    msg.className = "ok"; msg.textContent = "Cảm ơn " + name + "! Thầy Nam đã nhận đăng ký và sẽ liên hệ bạn sớm.";
-    $("form").reset();
-  } catch (err) {
+  const f = document.createElement("form");
+  f.method = "POST"; f.action = "https://formsubmit.co/" + TO; f.acceptCharset = "UTF-8"; f.style.display = "none";
+  for (const [k, val] of Object.entries(data)) { const inp = document.createElement("textarea"); inp.name = k; inp.value = val; f.appendChild(inp); }
+  document.body.appendChild(f);
+  try { f.submit(); }
+  catch (err) {
     msg.className = "err"; msg.textContent = "Chưa gửi được đăng ký. Bạn vui lòng thử lại, hoặc nhắn Zalo 0919 226 505.";
-  } finally { btn.disabled = false; btn.textContent = "Gửi đăng ký →"; }
+    btn.disabled = false; btn.textContent = "Gửi đăng ký →"; f.remove();
+  }
 });
 }
 </script>

@@ -238,7 +238,7 @@ function drawDone(o) {
   $('#dbody').innerHTML = `<div class="done"><div class="big">✓</div><h3>Đặt hàng thành công!</h3>
     <p class="mute">Mã đơn của bạn</p><p class="code">${esc(o.code)}</p>
     <p class="mute">${esc(o.name)} · ${esc(o.phone)}<br>${o.method === 'pickup' ? 'Tự đến lấy hàng' : 'Giao tới: ' + esc(o.address)}<br>${PAY[o.payment]}</p>
-    <p style="margin-top:8px">Shop sẽ gọi xác nhận đơn và báo phí giao hàng.</p></div>${orderHtml(o)}`;
+    <p style="margin-top:8px">${o.method === 'pickup' ? 'Shop sẽ gọi xác nhận đơn và hẹn giờ lấy hàng.' : 'Shop sẽ gọi xác nhận đơn và báo phí giao hàng.'}</p></div>${orderHtml(o)}`;
   $('#dfoot').innerHTML = '<button class="go" data-shut>Tiếp tục mua sắm</button><button class="back" id="print">Lưu / in đơn hàng</button>';
   $('#print').onclick = () => print();
 }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a7f3f">
+<title>Đặt hàng trực tuyến</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#" id="brand"><span class="logo" id="logo"></span><span class="bname"><b id="sname">Đang tải…</b><small id="stag"></small></span></a>
+    <label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Bạn tìm gì hôm nay?" aria-label="Tìm sản phẩm"></label>
+    <button class="tbtn" id="track"><span aria-hidden="true">📦</span><span class="lbl">Tra cứu đơn</span></button>
+    <button class="tbtn" id="opencart" aria-label="Giỏ hàng"><span aria-hidden="true">🛒</span><span class="lbl">Giỏ hàng</span><span class="badge" id="count">0</span></button>
+  </div>
+</header>
+<nav class="cats" aria-label="Danh mục"><div class="in" id="cats"></div></nav>
+<main class="wrap">
+  <section class="promo">
+    <div class="deal"><div><h1 id="dealtitle">Deal hôm nay:</h1><p id="dealtext"></p></div><div class="off" id="off" hidden></div></div>
+    <ul class="trust" id="trust"></ul>
+  </section>
+  <p class="closed" id="closed" hidden><b>Cửa hàng đang tạm ngưng nhận đơn.</b> Quý khách vẫn xem được sản phẩm.</p>
+  <div class="listhead">
+    <div><h2 id="heading">Tất cả sản phẩm</h2><span class="mute" id="found">Đang tải…</span></div>
+    <select id="sort" aria-label="Sắp xếp"><option value="">Nổi bật</option><option value="off">Giảm nhiều nhất</option><option value="up">Giá thấp → cao</option><option value="down">Giá cao → thấp</option></select>
+  </div>
+  <div class="grid" id="products"><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div></div>
+</main>
+<footer class="foot"><div class="in" id="foot"></div></footer>
+<div class="bar" id="bar" hidden></div>
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Giỏ hàng" aria-hidden="true">
+  <div class="dhead"><h2 id="dtitle">Giỏ hàng</h2><button class="x" id="dclose" aria-label="Đóng">✕</button></div>
+  <ol class="steps" id="steps"><li>1. Giỏ hàng</li><li>2. Thông tin nhận hàng</li><li>3. Hoàn tất</li></ol>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="common.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

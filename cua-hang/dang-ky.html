@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Đăng ký mở cửa hàng</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<div class="site">
+  <header><a href="./" style="text-decoration:none"><b id="brand">Cửa hàng online</b></a><nav><a class="btn" href="quan-tri.html">Đăng nhập quản trị</a></nav></header>
+  <form class="card stack signup" id="su" novalidate>
+    <h1>Đăng ký mở cửa hàng</h1>
+    <label>Tên cửa hàng *<input name="name" required maxlength="100" placeholder="Ví dụ: Tiệm bánh Hoa Mai"></label>
+    <label>Đường dẫn riêng *<input name="slug" required maxlength="40" placeholder="tiem-banh-hoa-mai" autocapitalize="off"></label>
+    <p class="mute" id="slugmsg">Chỉ gồm chữ thường không dấu, số và dấu gạch ngang.</p>
+    <label>Số điện thoại *<input name="phone" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+    <label id="planbox" hidden>Gói dịch vụ<select name="plan"></select></label>
+    <label>Email đăng nhập *<input name="email" type="email" required autocomplete="email"></label>
+    <label>Mật khẩu * (ít nhất 8 ký tự)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <p class="err" id="error" role="alert"></p>
+    <button class="primary" id="go">Tạo cửa hàng</button>
+    <p class="mute">Cửa hàng mới ở trạng thái chờ kích hoạt. Bạn vào quản trị nhập sản phẩm được ngay; trang bán hàng mở cho khách sau khi thanh toán phí dịch vụ.</p>
+  </form>
+  <div class="card stack signup" id="done" hidden></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="config.js?v=1"></script>
+<script src="api.js?v=1"></script>
+<script src="common.js?v=1"></script>
+<script src="signup.js?v=1"></script>
+</body>
+</html>

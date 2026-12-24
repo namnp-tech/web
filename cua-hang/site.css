@@ -1,0 +1,21 @@
+/* Trang giới thiệu và trang đăng ký của hệ thống */
+.site{max-width:1040px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:28px}
+.site header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.site header b{font:700 22px Georgia,serif;color:var(--main)}
+.site header nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #bfc8c0;background:#fff;color:inherit;text-decoration:none;font-weight:600}
+.btn.primary{background:var(--main);border-color:var(--main);color:#fff}
+.hero{background:linear-gradient(135deg,var(--main),#2f8a68);color:#fff;border-radius:20px;padding:36px 28px;display:grid;gap:14px}
+.hero h1{margin:0;font:700 clamp(26px,4vw,40px)/1.2 Georgia,serif}
+.hero p{margin:0;font-size:17px;max-width:680px;white-space:pre-line}
+.hero .btn{background:#ffd43b;border-color:#ffd43b;color:#1d2b20}
+.feats,.plans,.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.feats div,.steps3 div{background:#fff;border:1px solid #e1e6e1;border-radius:14px;padding:16px}
+.feats b,.steps3 b{display:block;margin-bottom:4px}
+.plan{background:#fff;border:2px solid #e1e6e1;border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.plan h3{margin:0}.plan .price{font-size:26px;font-weight:800;color:var(--main)}
+.plan ul{margin:0;padding-left:18px;color:#4b5a50}
+.site h2{margin:0 0 12px}
+.site footer{color:#5d6b62;border-top:1px solid #e1e6e1;padding-top:16px}
+.signup{max-width:520px;margin:4vh auto}
+.ok{color:var(--main)}

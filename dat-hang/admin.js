@@ -186,14 +186,15 @@ function formDialog(title, path, row, html, read) {
 
 function productDialog(p, cats) {
   const images = [...(p?.images || [])];
-  const variant = v => `<div class="row vrow"><input class="vn" placeholder="Tên phiên bản" aria-label="Tên phiên bản" value="${esc(v.name)}" style="flex:2;width:auto"><input class="vp" placeholder="Giá" aria-label="Giá" inputmode="numeric" value="${esc(v.price)}" required style="flex:1;width:auto"><button type="button" class="danger" data-rm>Bỏ</button></div>`;
+  const meta = readMeta(p?.description);
+  const variant = (v, i) => `<div class="row vrow"><input class="vn" placeholder="Đơn vị / phiên bản, ví dụ: Thùng" aria-label="Đơn vị hoặc tên phiên bản" value="${esc(v.name)}" style="flex:2;width:auto"><input class="vp" placeholder="Giá bán" aria-label="Giá bán" inputmode="numeric" value="${esc(v.price)}" required style="flex:1;width:auto"><input class="vo" placeholder="Giá gốc (gạch)" aria-label="Giá gốc trước khi giảm" inputmode="numeric" value="${esc(meta.old[i] || '')}" style="flex:1;width:auto"><button type="button" class="danger" data-rm>Bỏ</button></div>`;
   formDialog(p ? 'Sửa sản phẩm' : 'Thêm sản phẩm', 'products', p,
-    field('name', 'Tên sản phẩm *', p?.name, 'required maxlength="200"') + field('sku', 'Mã SKU', p?.sku, 'maxlength="60"') + area('description', 'Mô tả', p?.description)
-    + `<b>Phiên bản và giá bán</b><div class="stack" id="vars">${(p?.variants || [{name: 'Mặc định', price: ''}]).map(variant).join('')}</div><div><button type="button" id="addv">Thêm phiên bản</button></div>
+    field('name', 'Tên sản phẩm *', p?.name, 'required maxlength="200"') + field('sku', 'Mã SKU', p?.sku, 'maxlength="60"') + field('pack', 'Quy cách (hiện dưới tên, ví dụ: 24 hộp/thùng)', meta.pack, 'maxlength="80"') + area('description', 'Mô tả', meta.text)
+    + `<b>Phiên bản và giá bán</b><p class="mute">Một phiên bản: ô đầu là đơn vị bán (Thùng, Hộp, Gói…), hiện sau giá. Giá gốc lớn hơn giá bán sẽ hiện giá gạch và nhãn giảm %.</p><div class="stack" id="vars">${(p?.variants || [{name: 'Mặc định', price: ''}]).map(variant).join('')}</div><div><button type="button" id="addv">Thêm phiên bản</button></div>
     <b>Danh mục</b><div class="row">${cats.map(c => `<label class="tick"><input type="checkbox" class="pc" value="${c.id}" ${p?.categories.includes(c.id) ? 'checked' : ''}>${esc(c.name)}</label>`).join('')}</div>
     <label>Thêm ảnh<input type="file" id="files" multiple accept="image/png,image/jpeg,image/webp"></label><div class="imgs" id="imgs"></div>`
     + tick('visible', 'Hiện trên trang bán hàng', p ? p.visible : true) + tick('available', 'Còn hàng', p ? p.available : true),
-    f => ({name: f.name.value, sku: f.sku.value, description: f.description.value, images, visible: f.visible.checked, available: f.available.checked,
+    f => ({name: f.name.value, sku: f.sku.value, description: writeMeta(f.pack.value, $$('.vrow').map(r => int($('.vo', r).value) || 0), f.description.value), images, visible: f.visible.checked, available: f.available.checked,
       variants: $$('.vrow').map(r => ({name: $('.vn', r).value, price: int($('.vp', r).value)})), categories: $$('.pc:checked').map(c => Number(c.value))}));
   const draw = () => { $('#imgs').innerHTML = images.map((s, i) => `<div><img src="${esc(s)}" alt="Ảnh ${i + 1}"><button type="button" data-first="${i}" ${i ? '' : 'disabled'}>${i ? 'Làm ảnh chính' : 'Ảnh chính'}</button><button type="button" class="danger" data-drop="${i}">Bỏ</button></div>`).join(''); };
   draw();
@@ -204,7 +205,7 @@ function productDialog(p, cats) {
     draw();
   };
   $('#files').onchange = run(async e => { for (const file of e.target.files) { images.push(await upload(file)); draw(); } e.target.value = ''; });
-  $('#addv').onclick = () => $('#vars').insertAdjacentHTML('beforeend', variant({name: '', price: ''}));
+  $('#addv').onclick = () => $('#vars').insertAdjacentHTML('beforeend', variant({name: '', price: ''}, -1));
   $('#vars').onclick = e => { if (e.target.matches('[data-rm]') && $$('.vrow').length > 1) e.target.closest('.vrow').remove(); };
 }
 

@@ -39,3 +39,26 @@ const totals = o => `<div class="sum stack">
   ${o.discount ? `<div class="row between"><span>Giảm giá ${esc(o.coupon)}</span><span class="num">−${money(o.discount)}</span></div>` : ''}
   ${o.ship_fee ? `<div class="row between"><span>Phí giao ${esc(o.ship_name)}</span><span class="num">${money(o.ship_fee)}</span></div>` : ''}
   <div class="row between total"><span>Tổng cộng</span><span class="num">${money(o.total)}</span></div></div>`;
+
+// Quy cách và giá gốc (giá gạch) được lưu ở các dòng đầu của mô tả sản phẩm:
+//   [Quy cách] 36 bịch/thùng
+//   [Giá gốc] 162000; 0; 49000   (theo thứ tự phiên bản, 0 = không có)
+const META = /^\[(Quy cách|Giá gốc)\]\s*(.*)$/;
+function readMeta(description) {
+  const out = {pack: '', old: [], text: ''};
+  const rest = [];
+  String(description || '').split('\n').forEach((line, i, all) => {
+    const m = rest.length ? null : line.trim().match(META);
+    if (!m) { if (rest.length || line.trim()) rest.push(line); return; }
+    if (m[1] === 'Quy cách') out.pack = m[2].trim();
+    else out.old = m[2].split(';').map(s => Number(s.replace(/[^\d]/g, '')) || 0);
+  });
+  out.text = rest.join('\n').trim();
+  return out;
+}
+function writeMeta(pack, old, text) {
+  const head = [];
+  if (pack.trim()) head.push('[Quy cách] ' + pack.trim());
+  if (old.some(n => n > 0)) head.push('[Giá gốc] ' + old.map(n => n || 0).join('; '));
+  return [...head, text.trim()].filter(Boolean).join('\n');
+}

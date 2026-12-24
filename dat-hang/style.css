@@ -86,3 +86,19 @@ td.num,th.num{text-align:right}
 }
 @media(max-width:560px){.two{grid-template-columns:1fr}.item .txt{padding:11px}}
 @media print{body>*:not(dialog),.noprint{display:none!important}dialog{position:static;max-height:none;width:100%}}
+
+/* tin nhan */
+.chatadm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.threads{padding:8px;display:grid;gap:4px;max-height:calc(100vh - 160px);overflow:auto}
+.thread{display:grid;gap:2px;text-align:left;border:0;border-radius:10px;padding:10px;background:none;width:100%}
+.thread:hover{background:var(--soft)}.thread.on{background:var(--soft);outline:1px solid var(--main)}
+.thread .snip{display:block;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{background:#c4572f;color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:0 7px;min-width:20px;text-align:center}
+.convo{display:grid;gap:12px;min-height:420px;grid-template-rows:auto 1fr auto}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 330px);min-height:240px;overflow:auto;background:var(--paper);border-radius:12px;padding:12px}
+.bub{max-width:78%;padding:9px 12px;border-radius:14px;font-size:15px;overflow-wrap:anywhere}
+.bub small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.bub.them{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.bub.me{background:var(--main);color:#fff;align-self:flex-end}
+.reply{align-items:flex-end;flex-wrap:nowrap}
+@media(max-width:860px){.chatadm{grid-template-columns:1fr}.threads{max-height:260px}}

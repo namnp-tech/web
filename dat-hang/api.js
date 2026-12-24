@@ -86,6 +86,9 @@ async function adminApi(path, method, data) {
     localStorage.removeItem(SESSION_KEY);
     return {ok: true};
   }
+  if (path === 'chat-threads') return rpc('shop_chat_threads', {}, token);
+  if (path === 'chat-thread') return rpc('shop_chat_thread', data, token);
+  if (path === 'chat-reply') return rpc('shop_chat_reply', data, token);
   const [name, id] = path.split('/');
   if (path === 'settings') {
     if (method === 'GET') return (await request('/rest/v1/shop_settings?select=data&id=eq.1', {token}))[0].data;
@@ -115,5 +118,7 @@ async function adminApi(path, method, data) {
 const PUBLIC = {coupon: 'shop_coupon', orders: 'shop_order', track: 'shop_track'};
 async function api(path, method = 'GET', data) {
   if (path.startsWith('admin/')) return adminApi(path.slice(6), method, data);
+  if (path === 'chat-send') return rpc('shop_chat_send', data);
+  if (path === 'chat-get') return rpc('shop_chat_get', data);
   return path === 'store' ? rpc('shop_store') : rpc(PUBLIC[path], {p: data});
 }

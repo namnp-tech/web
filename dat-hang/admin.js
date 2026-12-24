@@ -1,6 +1,6 @@
 'use strict';
-const TABS = {report: 'Tổng quan', orders: 'Đơn hàng', products: 'Sản phẩm', categories: 'Danh mục', coupons: 'Mã giảm giá', customers: 'Khách hàng', settings: 'Cấu hình'};
-let tab = 'report', days = 7, filter = '', known = null;
+const TABS = {report: 'Tổng quan', orders: 'Đơn hàng', chat: 'Tin nhắn', products: 'Sản phẩm', categories: 'Danh mục', coupons: 'Mã giảm giá', customers: 'Khách hàng', settings: 'Cấu hình'};
+let tab = 'report', days = 7, filter = '', known = null, chatWith = null, chatTimer = null, unreadKnown = null;
 const adm = (path, method, data) => api('admin/' + path, method, data);
 const fail = e => { if (e.status === 401) start(); else toast(e.message); };
 const run = fn => async e => { e?.preventDefault?.(); try { await fn(e); } catch (err) { fail(err); } };
@@ -87,6 +87,24 @@ const VIEWS = {
     draw();
   },
 
+  async chat(el) {
+    let threads;
+    try { threads = await adm('chat-threads'); }
+    catch (e) { if (e.status === 404) return chatSetup(el); throw e; }
+    el.innerHTML = `<div class="row between"><h1>Tin nhắn</h1><span class="mute">Khách nhắn từ nút “Chat với shop” trên trang bán hàng. Trang này tự làm mới mỗi 5 giây.</span></div>
+      <div class="chatadm"><div class="card threads" id="threads"></div><div class="card convo" id="convo"><p class="mute">Chọn một cuộc trò chuyện bên trái.</p></div></div>`;
+    drawThreads(threads);
+    if (chatWith && threads.some(t => t.visitor === chatWith)) await openThread(chatWith);
+    clearInterval(chatTimer);
+    chatTimer = setInterval(async () => {
+      if (tab !== 'chat' || !$('#threads')) { clearInterval(chatTimer); return; }
+      try {
+        drawThreads(await adm('chat-threads'));
+        if (chatWith) drawMessages(await adm('chat-thread', 'POST', {p_visitor: chatWith}));
+      } catch { /* thu lai lan sau */ }
+    }, 5000);
+  },
+
   async products(el) {
     const [list, cats] = await Promise.all([adm('products'), adm('categories')]);
     const names = Object.fromEntries(cats.map(c => [c.id, c.name]));
@@ -168,6 +186,61 @@ const VIEWS = {
   },
 };
 
+// ---------- tin nhắn ----------
+let threadList = [];
+const who = t => t.name || (t.phone ? t.phone : 'Khách ' + t.visitor.slice(0, 4).toUpperCase());
+function drawThreads(list) {
+  threadList = list;
+  const unread = list.reduce((s, t) => s + Number(t.unread), 0);
+  const b = $('[data-tab="chat"]');
+  if (b) b.textContent = 'Tin nhắn' + (unread ? ` (${unread})` : '');
+  $('#threads').innerHTML = list.map(t => `<button class="thread ${t.visitor === chatWith ? 'on' : ''}" data-v="${esc(t.visitor)}">
+    <span class="row between"><b>${esc(who(t))}</b><span class="mute">${when(t.last)}</span></span>
+    <span class="row between"><span class="mute snip">${t.sender === 'shop' ? 'Bạn: ' : ''}${esc(t.body)}</span>${Number(t.unread) ? `<span class="dot">${t.unread}</span>` : ''}</span></button>`).join('')
+    || '<p class="mute">Chưa có khách nào nhắn tin.</p>';
+  $$('#threads [data-v]').forEach(b => { b.onclick = run(() => openThread(b.dataset.v)); });
+}
+async function openThread(v) {
+  chatWith = v;
+  const t = threadList.find(x => x.visitor === v) || {visitor: v, name: '', phone: ''};
+  $$('#threads .thread').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  const tel = t.phone.replace(/[^\d+]/g, '');
+  $('#convo').innerHTML = `<div class="row between chathead"><div><b>${esc(who(t))}</b>${t.phone ? `<br><a href="tel:${esc(tel)}">${esc(t.phone)}</a> · <a href="https://zalo.me/${esc(tel.replace(/\D/g, ''))}" target="_blank" rel="noopener">Zalo</a>` : '<br><span class="mute">Khách chưa để lại số điện thoại</span>'}</div></div>
+    <div class="msgs" id="msgs"></div>
+    <form id="rep" class="row reply"><textarea name="body" maxlength="1000" placeholder="Nhập câu trả lời… (Enter để gửi, Shift+Enter xuống dòng)" aria-label="Trả lời" style="flex:1;width:auto;min-height:46px"></textarea><button class="primary">Gửi</button></form>`;
+  drawMessages(await adm('chat-thread', 'POST', {p_visitor: v}));
+  const f = $('#rep');
+  f.body.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } };
+  f.onsubmit = run(async () => {
+    const body = f.body.value.trim();
+    if (!body) return;
+    f.querySelector('button').disabled = true;
+    try {
+      await adm('chat-reply', 'POST', {p_visitor: v, p_body: body});
+      f.body.value = '';
+      drawMessages(await adm('chat-thread', 'POST', {p_visitor: v}));
+      drawThreads(await adm('chat-threads'));
+    } finally { f.querySelector('button').disabled = false; f.body.focus(); }
+  });
+  f.body.focus();
+  if (Number(t.unread)) drawThreads(await adm('chat-threads'));
+}
+function drawMessages(list) {
+  const el = $('#msgs');
+  if (!el) return;
+  const bottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  el.innerHTML = list.map(m => `<div class="bub ${m.sender === 'shop' ? 'me' : 'them'}"><span class="pre">${esc(m.body)}</span><small>${when(m.created)}</small></div>`).join('');
+  if (bottom || !el.dataset.once) { el.scrollTop = el.scrollHeight; el.dataset.once = 1; }
+}
+function chatSetup(el) {
+  el.innerHTML = `<h1>Tin nhắn</h1><section class="card stack"><h2>Bật khung chat (làm 1 lần)</h2>
+    <p>Khung chat cần thêm một bảng lưu tin nhắn trong Supabase. Thầy làm 3 bước:</p>
+    <ol class="stack" style="margin:0;padding-left:20px"><li>Bấm <b>Sao chép lệnh</b> bên dưới.</li><li>Mở Supabase của cửa hàng, vào <b>SQL Editor</b>, bấm <b>New query</b>, dán vào rồi bấm <b>Run</b>.</li><li>Quay lại đây, bấm <b>Kiểm tra lại</b>.</li></ol>
+    <div class="row"><button class="primary" id="copysql">Sao chép lệnh</button><button id="again">Kiểm tra lại</button></div></section>`;
+  $('#copysql').onclick = run(async () => { await navigator.clipboard.writeText(await (await fetch('chat.sql', {cache: 'no-store'})).text()); toast('Đã sao chép lệnh'); });
+  $('#again').onclick = () => show();
+}
+
 function formDialog(title, path, row, html, read) {
   openDialog(`<h2>${title}</h2><form id="f" class="stack">${html}<div class="row"><button class="primary">Lưu</button><button type="button" data-close>Hủy</button>${row ? '<button type="button" class="danger" id="del">Xóa</button>' : ''}</div></form>`);
   $('#f').onsubmit = run(async e => {
@@ -233,6 +306,13 @@ setInterval(async () => {
     const {pending} = await adm('report', 'POST', {days: 7});
     if (known !== null && pending > known) { toast('Có đơn hàng mới'); if (tab === 'orders' && !$('#dialog').open && !$('#q').value) show(); }
     known = pending;
+    if (tab !== 'chat') {
+      const unread = (await adm('chat-threads').catch(() => [])).reduce((s, t) => s + Number(t.unread), 0);
+      const b = $('[data-tab="chat"]');
+      if (b) b.textContent = 'Tin nhắn' + (unread ? ` (${unread})` : '');
+      if (unreadKnown !== null && unread > unreadKnown) toast('Có tin nhắn mới của khách');
+      unreadKnown = unread;
+    }
     document.title = (pending ? `(${pending}) ` : '') + 'Quản trị cửa hàng';
   } catch { /* thu lai o lan sau */ }
 }, 15000);

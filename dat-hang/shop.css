@@ -202,7 +202,8 @@ html,body{overflow-x:hidden}
 @media(max-width:760px){
  /* iPhone tu phong to trang khi o nhap chu nho hon 16px, lam nut Gui bi day ra ngoai */
  .search input,.cform input,.cform textarea,form.ship input:not([type=radio]),form.ship textarea,form.ship select,.dlg input,#sort{font-size:16px}
- .chat{inset:0;width:100vw;height:100dvh;max-height:none}
+ .chat{inset:0;width:auto;height:auto;max-height:none}
+ body:has(.chat:not([hidden])){overflow:hidden}
  .cform{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
  .csend{width:46px;height:44px}
 }

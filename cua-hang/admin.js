@@ -26,7 +26,11 @@ async function start() {
   if (!auth.signedIn()) return showLogin();
   let me;
   try { me = await adm('me'); }
-  catch (e) { if (e.status === 401) return showLogin(); throw e; }
+  catch (e) {
+    if (e.status === 401) return showLogin();
+    if (e.status === 404) { $('#app').innerHTML = `<p class="card login">${esc(e.message)}</p>`; return; }
+    throw e;
+  }
   if (!me.store) return createStore(me);
   shell();
 }

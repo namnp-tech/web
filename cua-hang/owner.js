@@ -20,7 +20,7 @@ async function start() {
   if ($('#dialog').open) $('#dialog').close();
   if (!auth.signedIn()) return login();
   try { me = await api('admin/me'); }
-  catch (e) { if (e.status === 401) return login(); throw e; }
+  catch (e) { if (e.status === 401) return login(); if (e.status === 404) return setup(); throw e; }
   if (!me.is_admin) {
     $('#app').innerHTML = `<div class="card stack login" style="max-width:640px"><h1>Chưa có quyền chủ hệ thống</h1>
       <p>Tài khoản <b>${esc(me.email)}</b> chưa là chủ hệ thống. Nếu đây là tài khoản của thầy, mở Supabase, SQL Editor, dán dòng dưới rồi bấm Run, sau đó tải lại trang này:</p>
@@ -33,11 +33,33 @@ async function start() {
   shell();
 }
 
+// Chưa chạy setup.sql: hướng dẫn cài, lệnh đã điền sẵn email đang đăng nhập
+function setup() {
+  let email = '';
+  try { email = JSON.parse(atob(readSession().access.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch { /* không đọc được */ }
+  $('#app').innerHTML = `<div class="card stack login" style="max-width:640px"><h1>Cài đặt hệ thống (làm 1 lần)</h1>
+    <p>Hệ thống chưa được cài trong Supabase. Tài khoản <b>${esc(email)}</b> sẽ là chủ hệ thống.</p>
+    <ol class="stack" style="margin:0;padding-left:20px"><li>Bấm <b>Sao chép lệnh cài đặt</b> bên dưới.</li>
+      <li>Mở Supabase của cửa hàng, vào <b>SQL Editor</b>, bấm <b>New query</b>, dán vào rồi bấm <b>Run</b>.</li>
+      <li>Kết quả cuối cùng hiện dòng bắt đầu bằng <b>XONG</b>. Quay lại đây, bấm <b>Kiểm tra lại</b>.</li></ol>
+    <p class="err" id="error" role="alert"></p>
+    <div class="row"><button class="primary" id="copysql">Sao chép lệnh cài đặt</button><button id="again">Kiểm tra lại</button><button id="out">Đăng xuất</button></div></div>`;
+  $('#copysql').onclick = run(async () => {
+    if (!email) { $('#error').textContent = 'Không đọc được email đăng nhập, vui lòng đăng xuất rồi đăng nhập lại.'; return; }
+    const sql = await (await fetch('setup.sql', {cache: 'no-store'})).text();
+    await navigator.clipboard.writeText(sql.replace(/EMAIL_CUA_THAY/g, email.replace(/'/g, "''")));
+    toast('Đã sao chép lệnh cài đặt');
+  });
+  $('#again').onclick = run(() => start());
+  $('#out').onclick = run(async () => { await auth.logout(); start(); });
+}
+
 function login() {
   $('#app').innerHTML = `<form class="card stack login" id="login"><h1>Chủ hệ thống</h1>
     <label>Email<input type="email" name="email" required autocomplete="username"></label>
     <label>Mật khẩu<input type="password" name="password" required autocomplete="current-password"></label>
-    <p class="err" id="error" role="alert"></p><button class="primary">Đăng nhập</button></form>`;
+    <p class="err" id="error" role="alert"></p><button class="primary">Đăng nhập</button>
+    <p class="mute">Đăng nhập bằng tài khoản chủ hệ thống.</p></form>`;
   $('#login').onsubmit = async e => {
     e.preventDefault();
     const f = e.target.elements;

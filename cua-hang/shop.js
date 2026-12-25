@@ -192,9 +192,12 @@ function infoFoot() {
   $$('#place input, #place textarea, #place select').forEach(i => { i.disabled = !delivery; });
   const services = store.ship_on ? store.ship_services : [];
   const fee = !delivery ? null : services.length ? services[Number(form.ship?.value || 0)].fee : undefined;
-  const err = $('#error')?.textContent || '';
-  $('#dfoot').innerHTML = `${sums(fee)}<p class="err" id="error" role="alert">${esc(err)}</p>
+  // Chỉ vẽ lại phần tiền: nếu thay cả nút "Đặt hàng" lúc khách vừa rời ô ghi chú, lần bấm đầu tiên sẽ bị mất.
+  if (!$('#send')) {
+    $('#dfoot').innerHTML = `<div id="sums" style="display:grid;gap:6px"></div><p class="err" id="error" role="alert"></p>
     <button class="go" type="submit" form="form" id="send">Đặt hàng</button><button class="back" data-stage="cart">← Quay lại giỏ hàng</button>`;
+  }
+  $('#sums').innerHTML = sums(fee);
 }
 
 async function send(e) {
